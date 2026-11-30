@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A Python automation that synced defect statuses and assignees from ClearQuest to GitLab before an engineering team's morning meeting.">
+  <meta name="theme-color" content="#f5f0e6">
+  <title>Automating defect updates across ClearQuest and GitLab — Joel Lawore</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header shell">
+    <a class="brand" href="../index.html">Joel Lawore</a>
+    <nav class="nav" aria-label="Primary navigation">
+      <a href="../index.html">Home</a>
+      <a href="../work.html" aria-current="location">Work</a>
+      <a href="../notes.html">Notes</a>
+    </nav>
+  </header>
+  <main id="main" class="shell case" tabindex="-1">
+    <div class="page-intro">
+      <a class="breadcrumb" href="../work.html">← All work</a>
+      <h1>Automating defect updates across ClearQuest and GitLab</h1>
+      <p class="lede">I built a Python automation that synced defect statuses and assignees from ClearQuest to GitLab before the engineering team’s morning meeting.</p>
+      <p class="project-meta">Workflow automation · Python · Engineering internship</p>
+    </div>
+    <section class="case-section" aria-labelledby="problem">
+      <h2 id="problem">The problem</h2>
+      <div>
+        <p>During an engineering internship, I noticed that my team tracked customer-reported defects in ClearQuest and managed the corresponding engineering work in GitLab. When a status or assignee changed, someone had to update the other system by hand. Sometimes that fell to a manager, sometimes to an engineer. The team needed the records to line up by its morning sync.</p>
+      </div>
+    </section>
+    <section class="case-section" aria-labelledby="built">
+      <h2 id="built">What I built</h2>
+      <div>
+        <p>I built a Python script that used both platforms’ APIs to match defects by their shared IDs. I used ClearQuest as the source of truth and updated GitLab with the corresponding statuses and assignees. The script could be scoped to specific projects or milestones so the team could focus on active defects. I scheduled it to run before the morning sync, when the team needed the records to be current.</p>
+      </div>
+    </section>
+    <section class="case-section" aria-labelledby="changed">
+      <h2 id="changed">What changed</h2>
+      <div>
+        <p>My manager confirmed that the automation enabled the team tostop making those updates by hand. A daily run was enough because the team needed the records to be current for the morning review.</p>
+      </div>
+    </section>
+    <section class="case-section" aria-labelledby="next-time">
+      <h2 id="next-time">What I’d change</h2>
+      <div>
+        <p>I’d sit down earlier with the people who update and review defects and walk through a few real records with them. Some fields were missing or had values that didn’t map cleanly between systems. I’d use those examples to agree on when the script should update a field, leave it alone, or flag it for review. Then I’d test those rules with the team and document them so whoever maintained the sync could see how we handled exceptions and why.</p>
+      </div>
+    </section>
+    <div class="case-end"><a href="../work.html">← All work</a></div>
+  </main>
+  <footer class="site-footer shell">
+    <nav class="footer-links" aria-label="Contact and profiles">
+      <a href="mailto:joellawore@gmail.com">Email</a>
+      <a href="../assets/joel-lawore-resume.pdf">Résumé <span class="file-type">(PDF)</span></a>
+      <a href="https://github.com/joellawore" rel="me">GitHub</a>
+      <a href="https://www.linkedin.com/in/joellawore" rel="me">LinkedIn</a>
+    </nav>
+  </footer>
+</body>
+</html>
