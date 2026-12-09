@@ -1,17 +1,30 @@
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
   --paper: #f5f0e6;
   --ink: #352a25;
   --muted: #6b5b50;
   --accent: #713b46;
   --rule: #d8cdbd;
+  --selection: #e1ccd0;
   --serif: Georgia, "Times New Roman", serif;
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+}
+/* Lamplight: deep wood ground, parchment text, amber accent. Follows the system setting; no script. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #1e1613;
+    --ink: #eadfcc;
+    --muted: #b5a48f;
+    --accent: #d9a95b;
+    --rule: #3b2d26;
+    --selection: #5a4126;
+  }
+  .portrait { filter: brightness(.94); }
 }
 * { box-sizing: border-box; }
 html { scroll-padding-top: 28px; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 1.0625rem/1.7 var(--sans); -webkit-font-smoothing: antialiased; }
-::selection { background: #e1ccd0; color: var(--ink); }
+::selection { background: var(--selection); color: var(--ink); }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .23em; }
 a:hover { color: var(--accent); }
 a:focus-visible, summary:focus-visible, [tabindex="-1"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
