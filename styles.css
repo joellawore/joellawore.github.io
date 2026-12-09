@@ -54,7 +54,7 @@ img { display: block; max-width: 100%; height: auto; }
 
 /* Home has no fixed height or clipped content. */
 .home { min-height: 100svh; display: flex; flex-direction: column; }
-.home main { flex: 1; display: flex; align-items: center; padding-block: 48px; }
+.home main { flex: 1; display: flex; align-items: center; padding-block: 32px clamp(64px, 16vh, 160px); }
 .home-content { width: 100%; }
 .home-intro { display: grid; grid-template-columns: minmax(0, 1fr) 184px; gap: 72px; align-items: center; }
 .intro-copy { max-width: 31em; }
@@ -140,7 +140,7 @@ figcaption { margin-top: 14px; font-size: .82rem; line-height: 1.6; }
   .site-header { padding-block: 18px; gap: 16px; }
   .brand { font-size: 1.15rem; }
   .nav { gap: 16px; font-size: .85rem; }
-  .home main { padding-block: 40px; }
+  .home main { padding-block: 32px 40px; }
   .home-intro { grid-template-columns: 1fr; gap: 28px; }
   .home h1 { font-size: clamp(2.7rem, 10.5vw, 3.6rem); }
   .home-lede { font-size: 1.15rem; margin-top: 22px; }
