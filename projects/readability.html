@@ -3,38 +3,87 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A literary readability classifier using TF-IDF and engineered features, with author/title-grouped validation to prevent same-book leakage.">
-  <meta name="theme-color" content="#f5f0e6" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#1e1613" media="(prefers-color-scheme: dark)">
-  <title>Readability classification — Joel Lawore</title>
-  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../styles.css">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+  <title>Readability classification, Joel Lawore</title>
+  <meta name="description" content="A readability classifier scored about 0.82 until Joel Lawore found the same books on both sides of the split. The correction is the finding.">
+  <meta name="theme-color" content="#d9e4ee" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#231712" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/castoro.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/castoro-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/work.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header shell"><a class="brand" href="../index.html">Joel Lawore</a><nav class="nav" aria-label="Primary navigation">
-      <a href="../index.html">Home</a>
-      <a href="../work.html" aria-current="location">Work</a>
-      <a href="../notes.html">Notes</a>
-    </nav></header>
-  <main id="main" class="shell case" tabindex="-1">
-    <div class="page-intro"><a class="breadcrumb" href="../work.html">← All work</a><h1>Readability classification</h1><p class="lede">The most useful result was finding a flaw in the evaluation.</p><p class="project-meta">Machine learning · Python · scikit-learn · Course project</p></div>
-    <section class="case-section" aria-labelledby="problem"><h2 id="problem">The task</h2><div><p>Classify literary passages into two reading-level groups using the text and computed readability and stylometric features.</p></div></section>
-    <section class="case-section" aria-labelledby="model"><h2 id="model">The model</h2><div><p>The final pipeline combined character-level 3–5-gram TF-IDF with 28 numerical features. I standardized the numeric branch and trained logistic regression.</p><p>The text and numerical branches provided two representations of each passage: character patterns and explicit readability and style measurements.</p></div></section>
-    <section class="case-section" aria-labelledby="evaluation"><h2 id="evaluation">The evaluation</h2><div>
-      <p>Ordinary 10-fold cross-validation produced a mean AUROC of about 0.82. On inspection, passages from the same book could appear in both training and validation folds.</p><p>That overlap made the estimate optimistic: the model could partly recognize a work it had already seen instead of generalizing to an unfamiliar work.</p>
-      <figure><div class="process"><div><span>01 / Group</span><strong>Author + title</strong><small>Keep passages from one work together.</small></div><div><span>02 / Split</span><strong>Stratified group folds</strong><small>No work crosses the boundary.</small></div><div><span>03 / Evaluate</span><strong>Unseen works</strong><small>Measure the intended task.</small></div></div><figcaption>The revised validation boundary is the literary work, rather than the individual passage.</figcaption></figure>
-    </div></section>
-    <section class="case-section" aria-labelledby="result"><h2 id="result">What changed</h2><div><p>I rebuilt validation around groups defined by author and title. The grouped scores were lower and more variable, but provided a more defensible evaluation.</p><p class="note">The approximately 0.82 AUROC reflects the original evaluation’s same-book leakage. It should not be treated as performance on unseen works. No aggregate grouped score is reported here.</p><p class="note">Source remains private in accordance with course policy.</p></div></section>
-    <div class="case-end"><a href="../work.html">← All work</a><a href="uscheme.html">Next: uScheme optimization →</a></div>
-  </main>
-  <footer class="site-footer shell">
-    <nav class="footer-links" aria-label="Contact and profiles">
-      <a href="mailto:joellawore@gmail.com">Email</a>
-      <a href="../assets/joel-lawore-resume.pdf">Résumé <span class="file-type">(PDF)</span></a>
-      <a href="https://github.com/joellawore" rel="me">GitHub</a>
-      <a href="https://www.linkedin.com/in/joellawore" rel="me">LinkedIn</a>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="masthead">
+    <a class="name" href="../">Joel Lawore</a>
+    <nav aria-label="Site">
+      <ul role="list">
+        <li><a href="../work.html">Work</a></li>
+        <li><a href="../assets/joel-lawore-resume.pdf">Résumé</a></li>
+      </ul>
     </nav>
+  </header>
+
+  <main id="main">
+    <header class="words page head">
+      <h1>Readability classification</h1>
+      <p class="standfirst">My first score was about 0.82, which looked good. Then I found that the model had been tested on books it had already seen.</p>
+      <p class="facts">Machine learning course project. Python and scikit-learn.</p>
+    </header>
+
+    <figure class="stage pinned figure">
+      <fieldset class="switch">
+        <legend class="unseen">Show how passages are split</legend>
+        <label><input type="radio" name="folds" value="first" checked>Ordinary folds</label>
+        <label><input type="radio" name="folds" value="second">Grouped by book</label>
+      </fieldset>
+      <div class="folds" aria-hidden="true" style="view-transition-name:readability">
+        <span>Held out</span><span>Training</span>
+        <div class="passages">
+          <span class="book burgundy" style="--book:0"><b style="--x:0;--y:0">A</b><b style="--x:3;--y:1">A</b><b style="--x:1;--y:2">A</b><b style="--x:4;--y:2">A</b><b style="--x:3;--y:3">A</b><b style="--x:2;--y:4">A</b></span>
+          <span class="book navy" style="--book:1"><b style="--x:1;--y:0">B</b><b style="--x:4;--y:1">B</b><b style="--x:0;--y:2">B</b><b style="--x:2;--y:3">B</b><b style="--x:5;--y:3">B</b><b style="--x:3;--y:4">B</b></span>
+          <span class="book olive" style="--book:2"><b style="--x:2;--y:0">C</b><b style="--x:0;--y:1">C</b><b style="--x:5;--y:1">C</b><b style="--x:5;--y:2">C</b><b style="--x:1;--y:3">C</b><b style="--x:4;--y:4">C</b></span>
+          <span class="book cream" style="--book:3"><b style="--x:3;--y:0">D</b><b style="--x:5;--y:0">D</b><b style="--x:1;--y:1">D</b><b style="--x:2;--y:2">D</b><b style="--x:4;--y:3">D</b><b style="--x:0;--y:4">D</b></span>
+          <span class="book forest" style="--book:4"><b style="--x:4;--y:0">E</b><b style="--x:2;--y:1">E</b><b style="--x:3;--y:2">E</b><b style="--x:0;--y:3">E</b><b style="--x:1;--y:4">E</b><b style="--x:5;--y:4">E</b></span>
+        </div>
+      </div>
+      <figcaption>
+        <p>Thirty passages from five made-up books.</p>
+        <div role="status">
+          <p class="first-only">Each row is a fold, and each letter is a book. Every book in the held-out fold is also in training.</p>
+          <p class="second-only">The same passages, grouped. The held-out fold is one whole book, and none of it is in training.</p>
+        </div>
+      </figcaption>
+    </figure>
+
+    <div class="words page body">
+      <h2>The model</h2>
+      <p>A logistic regression with two kinds of input: <button class="gloss" type="button" popovertarget="g-tfidf">TF-IDF</button><span class="gloss-note" id="g-tfidf" popover>A weight that is high when something is frequent in one text and rare in the others. Here the somethings are short runs of characters.</span> weights for sequences of characters, and 28 numerical measures of readability and style.</p>
+
+      <h2>The problem</h2>
+      <p>I was using cross-validation: split the data into folds, hold one out, train on the rest, test on the one you held out, and repeat. But one book could supply several passages, and ordinary folds scattered them. With part of a book in training and part in the test, a model can do well by recognizing the book instead of judging how readable it is.</p>
+      <p>The 0.82, an <button class="gloss" type="button" popovertarget="g-auroc">AUROC</button><span class="gloss-note" id="g-auroc" popover>A score for how well a model ranks one class above another. 0.5 is no better than chance, and 1.0 is a perfect ranking.</span>, came from those folds.</p>
+
+      <h2>The correction</h2>
+      <p>I grouped the folds by author and title, so each book sits entirely on one side of the split. Scores came out lower and varied more from fold to fold.</p>
+
+      <h2>What to take from it</h2>
+      <p>The correction is the finding. I haven’t reported an overall score for the grouped folds, so I won’t quote one here, and the 0.82 doesn’t tell you how the model would do on a book it hasn’t seen.</p>
+
+      <p class="onward">Next: <a href="universal-machine.html">Universal Machine</a>. Or see <a href="../work.html#projects">all the projects</a>.</p>
+    </div>
+  </main>
+
+  <footer class="colophon">
+    <ul role="list">
+      <li><a href="mailto:joellawore@gmail.com">joellawore@gmail.com</a></li>
+      <li><a rel="me" href="https://github.com/joellawore">GitHub</a></li>
+      <li><a rel="me" href="https://www.linkedin.com/in/joellawore/">LinkedIn</a></li>
+    </ul>
   </footer>
 </body>
 </html>

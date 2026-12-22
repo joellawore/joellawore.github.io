@@ -3,38 +3,83 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Tufts SIS Modern: a modular, reversible visual modernization layer for the PeopleSoft student information system.">
-  <meta name="theme-color" content="#f5f0e6" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#1e1613" media="(prefers-color-scheme: dark)">
-  <title>Tufts SIS Modern — Joel Lawore</title>
-  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../styles.css">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+  <title>Tufts SIS Modern, Joel Lawore</title>
+  <meta name="description" content="A reversible CSS layer that modernizes the look of Tufts’s PeopleSoft student system and leaves its behavior alone.">
+  <meta name="theme-color" content="#d9e4ee" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#231712" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/castoro.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/castoro-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/work.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header shell"><a class="brand" href="../index.html">Joel Lawore</a><nav class="nav" aria-label="Primary navigation">
-      <a href="../index.html">Home</a>
-      <a href="../work.html" aria-current="location">Work</a>
-      <a href="../notes.html">Notes</a>
-    </nav></header>
-  <main id="main" class="shell case" tabindex="-1">
-    <div class="page-intro"><a class="breadcrumb" href="../work.html">← All work</a><h1>Tufts SIS Modern</h1><p class="lede">Updating a familiar student tool without replacing how it works.</p><p class="project-meta">Interface design · CSS · Stylus</p></div>
-    <section class="case-section" aria-labelledby="problem"><h2 id="problem">The problem</h2><div><p>Tufts’ student information system runs on PeopleSoft. I designed a visual modernization layer for the legacy interface while preserving its existing behavior and navigation.</p><p>The constraint shaped the project: improve presentation through a reversible styling layer.</p></div></section>
-    <section class="case-section" aria-labelledby="design"><h2 id="design">The design</h2><div>
-      <p>The architecture separates core design tokens from modules for navigation, dashboards, tables, forms, dark mode, and experimental changes.</p>
-      <figure><div class="process"><div><span>Foundation</span><strong>Core tokens</strong><small>Shared visual definitions.</small></div><div><span>Presentation</span><strong>Separate modules</strong><small>Navigation, tables, forms, and more.</small></div><div><span>Constraint</span><strong>Existing behavior</strong><small>Preserve the underlying SIS.</small></div></div><figcaption>Architecture summary. The visual layer is modular and reversible.</figcaption></figure>
-    </div></section>
-    <section class="case-section" aria-labelledby="decisions"><h2 id="decisions">Key decisions</h2><div><ul><li>Keep shared styling in core tokens rather than repeat definitions across individual screens.</li><li>Separate interface areas into modules so changes remain localized.</li><li>Keep experimental styles separate from the core presentation layer.</li></ul></div></section>
-    <section class="case-section" aria-labelledby="limits"><h2 id="limits">Scope &amp; limits</h2><div><p>The styling layer leaves PeopleSoft’s application logic and navigation in place. It can change how the interface looks, but cannot change the underlying application’s behavior.</p><p class="note">The architecture diagram describes the design; it does not establish a measured improvement in usability or performance.</p></div></section>
-    <div class="case-end"><a href="../work.html">← All work</a><a href="readability.html">Next: Readability classification →</a></div>
-  </main>
-  <footer class="site-footer shell">
-    <nav class="footer-links" aria-label="Contact and profiles">
-      <a href="mailto:joellawore@gmail.com">Email</a>
-      <a href="../assets/joel-lawore-resume.pdf">Résumé <span class="file-type">(PDF)</span></a>
-      <a href="https://github.com/joellawore" rel="me">GitHub</a>
-      <a href="https://www.linkedin.com/in/joellawore" rel="me">LinkedIn</a>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="masthead">
+    <a class="name" href="../">Joel Lawore</a>
+    <nav aria-label="Site">
+      <ul role="list">
+        <li><a href="../work.html">Work</a></li>
+        <li><a href="../assets/joel-lawore-resume.pdf">Résumé</a></li>
+      </ul>
     </nav>
+  </header>
+
+  <main id="main">
+    <header class="words page head">
+      <h1>Tufts SIS Modern</h1>
+      <p class="standfirst">A reversible stylesheet for the student information system: a new look, with the same system underneath.</p>
+      <p class="facts">Interface project. CSS, written in Stylus.</p>
+    </header>
+
+    <figure class="stage pinned figure">
+      <fieldset class="switch">
+        <legend class="unseen">Show the table</legend>
+        <label><input type="radio" name="layer" value="first" checked>Layer off</label>
+        <label><input type="radio" name="layer" value="second">Layer on</label>
+      </fieldset>
+      <div class="screen" style="view-transition-name:sis-modern">
+        <table>
+          <caption>My Class Schedule</caption>
+          <thead>
+            <tr><th scope="col">Class</th><th scope="col">Days</th><th scope="col">Starts</th><th scope="col">Status</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Linear Algebra</th><td>Mo We</td><td>10:30</td><td>Enrolled</td></tr>
+            <tr><th scope="row">Algorithms</th><td>Tu Th</td><td>1:30</td><td>Enrolled</td></tr>
+            <tr><th scope="row">Microeconomics</th><td>Mo We Fr</td><td>9:30</td><td>Waitlisted</td></tr>
+            <tr><th scope="row">Ethics</th><td>Th</td><td>3:00</td><td>Enrolled</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figcaption>
+        <p>Made up for this page, not a screenshot. The HTML is the same in both.</p>
+      </figcaption>
+    </figure>
+
+    <div class="words page body">
+      <h2>The constraint</h2>
+      <p>SIS is the PeopleSoft system behind student records at Tufts. This project updates how it looks, and leaves its behavior and navigation exactly as they were.</p>
+
+      <h2>The layer</h2>
+      <p>The project is a layer of CSS, written in <button class="gloss" type="button" popovertarget="g-stylus">Stylus</button><span class="gloss-note" id="g-stylus" popover>A language that compiles to CSS, with conveniences for reusing values and splitting styles into files.</span>, that sits on top of the system’s own pages. Shared tokens hold the values that repeat. Separate modules cover separate parts, so a change to one stays there. Take the layer away and the original comes back.</p>
+
+      <h2>What I can’t show</h2>
+      <p>I have no usability or performance measurements, so I’m not reporting a result. The real screens are behind a login, so they aren’t here either. The table on this page is a stand-in. Its switch changes only CSS, which is all the project does.</p>
+
+      <p class="onward">Next: <a href="readability.html">Readability classification</a>. Or see <a href="../work.html#projects">all the projects</a>.</p>
+    </div>
+  </main>
+
+  <footer class="colophon">
+    <ul role="list">
+      <li><a href="mailto:joellawore@gmail.com">joellawore@gmail.com</a></li>
+      <li><a rel="me" href="https://github.com/joellawore">GitHub</a></li>
+      <li><a rel="me" href="https://www.linkedin.com/in/joellawore/">LinkedIn</a></li>
+    </ul>
   </footer>
 </body>
 </html>

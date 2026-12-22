@@ -3,69 +3,94 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Optimizing uScheme closure environments with free-variable analysis. Assignment benchmark runtime: 5.14 seconds to 1.35 seconds.">
-  <meta name="theme-color" content="#f5f0e6" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#1e1613" media="(prefers-color-scheme: dark)">
-  <title>uScheme optimization — Joel Lawore</title>
-  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../styles.css">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+  <title>µScheme closures, Joel Lawore</title>
+  <meta name="description" content="What a closure is, and how keeping only its free variables took one µScheme interpreter benchmark from 5.14 seconds to 1.35.">
+  <meta name="theme-color" content="#d9e4ee" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#231712" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/castoro.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/castoro-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/work.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header shell">
-    <a class="brand" href="../index.html">Joel Lawore</a>
-    <nav class="nav" aria-label="Primary navigation">
-      <a href="../index.html">Home</a>
-      <a href="../work.html" aria-current="location">Work</a>
-      <a href="../notes.html">Notes</a>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="masthead">
+    <a class="name" href="../">Joel Lawore</a>
+    <nav aria-label="Site">
+      <ul role="list">
+        <li><a href="../work.html">Work</a></li>
+        <li><a href="../assets/joel-lawore-resume.pdf">Résumé</a></li>
+      </ul>
     </nav>
   </header>
-  <main id="main" class="shell case" tabindex="-1">
-    <div class="page-intro">
-      <a class="breadcrumb" href="../work.html">← All work</a>
-      <h1>uScheme optimization</h1>
-      <p class="lede">Keeping only the environment a closure actually needs.</p>
-      <p class="project-meta">Programming languages · Standard ML · Course project</p>
+
+  <main id="main">
+    <header class="words page head">
+      <h1>µScheme closures</h1>
+      <p class="standfirst">A function only needs the names it mentions. Teaching an interpreter that took one benchmark from 5.14 seconds to 1.35.</p>
+      <p class="facts">Course project. Standard ML.</p>
+    </header>
+
+    <figure class="stage pinned figure">
+      <fieldset class="switch">
+        <legend class="unseen">Show what the closure keeps</legend>
+        <label><input type="radio" name="keeps" value="first" checked>Everything in scope</label>
+        <label><input type="radio" name="keeps" value="second">Only what it uses</label>
+      </fieldset>
+      <pre class="code"><code>(define scaler (factor)
+  (let ([unit 'cm] [places 2])
+    (lambda (x) (<mark>*</mark> <mark>factor</mark> x))))</code></pre>
+      <ul class="names" role="list" aria-label="Names the closure keeps" style="view-transition-name:uscheme">
+        <li class="burgundy">factor</li>
+        <li class="burgundy unused">unit</li>
+        <li class="burgundy unused">places</li>
+        <li class="brown">*</li>
+        <li class="brown unused">+</li>
+        <li class="brown unused">cons</li>
+        <li class="brown unused">map</li>
+        <li class="brown unused">filter</li>
+        <li class="brown unused rest">and every other top-level name</li>
+      </ul>
+      <figcaption>
+        <p>A small example written for this page.</p>
+        <div role="status">
+          <p class="first-only">The closure made by the last line keeps three local names and every <span class="keep">top-level</span> one.</p>
+          <p class="second-only">The closure keeps two names, <code>factor</code> and <code>*</code>. The dashed ones are left behind.</p>
+        </div>
+      </figcaption>
+    </figure>
+
+    <div class="words page body">
+      <h2>What a closure is</h2>
+      <p>In a language like Scheme, you can make a function in one place and call it in another. To work when it’s called, the function has to remember the variables that were around it when it was made. The function plus what it remembers is a closure.</p>
+
+      <h2>What it was carrying</h2>
+      <p>The interpreter took the simple route. Every closure held on to everything in scope, whether the function used it or not.</p>
+
+      <h2>The change</h2>
+      <p>I added a recursive analysis that walks through a function’s body and collects its <button class="gloss" type="button" popovertarget="g-free">free variables</button><span class="gloss-note" id="g-free" popover>The names a function uses but doesn’t define itself. Its own parameters don’t count.</span>. A closure now keeps only those. Each name still means what it meant where the function was written, the rule called <button class="gloss" type="button" popovertarget="g-scope">lexical scope</button><span class="gloss-note" id="g-scope" popover>You can tell what a name refers to by reading the code around it, without knowing who called the function.</span>, so programs behave as they did before.</p>
+
+      <h2>The result</h2>
+      <dl class="measures">
+        <div class="brown" style="--share:1"><dt>Before</dt><dd>5.14 s</dd></div>
+        <div class="burgundy" style="--share:0.2626"><dt>After</dt><dd>1.35 s</dd></div>
+      </dl>
+      <p>That’s about 74% less time on the assignment benchmark. It’s one benchmark, and I don’t have the hardware details or the variation between runs, so it isn’t a claim about programs in general.</p>
+
+      <p class="onward">Next: <a href="sis-modern.html">Tufts SIS Modern</a>. Or see <a href="../work.html#projects">all the projects</a>.</p>
     </div>
-    <section class="case-section" aria-labelledby="problem">
-      <h2 id="problem">The problem</h2>
-      <div><p>The interpreter created closures by carrying the surrounding environment. That preserves lexical scope, but retains bindings a lambda may never reference.</p><p>The goal was to reduce that overhead while preserving the language’s behavior.</p></div>
-    </section>
-    <section class="case-section" aria-labelledby="approach">
-      <h2 id="approach">The approach</h2>
-      <div>
-        <p>I implemented recursive free-variable analysis over the expression tree, covering binding forms, nested lambdas, mutation, control flow, and function application. Closure creation then filtered the captured environment to the bindings relevant to that lambda.</p>
-        <figure>
-          <div class="process">
-            <div><span>01 / Analyze</span><strong>Expression tree</strong><small>Find the lambda’s free variables.</small></div>
-            <div><span>02 / Retain</span><strong>Referenced bindings</strong><small>Filter the surrounding environment.</small></div>
-            <div><span>03 / Create</span><strong>Smaller closure</strong><small>Preserve lexical scope.</small></div>
-          </div>
-          <figcaption>A conceptual view of closure creation, without reproducing the course implementation.</figcaption>
-        </figure>
-      </div>
-    </section>
-    <section class="case-section" aria-labelledby="measurement">
-      <h2 id="measurement">Measurement</h2>
-      <div>
-        <p>I added targeted checks for free-variable behavior and compared the modified interpreter with the original source implementation.</p>
-        <table class="results"><caption class="note">Runtime on the assignment benchmark</caption><thead><tr><th scope="col">Implementation</th><th scope="col">Runtime</th></tr></thead><tbody><tr><th scope="row">Original</th><td>5.14 s</td></tr><tr><th scope="row">Filtered closure environments</th><td>1.35 s</td></tr></tbody></table>
-        <p class="note">Approximately 74% less runtime on the assignment benchmark. Hardware details and run-to-run variance are not available, so this result should be treated as specific to that benchmark.</p>
-      </div>
-    </section>
-    <section class="case-section" aria-labelledby="constraints">
-      <h2 id="constraints">Constraints</h2>
-      <div><p>The optimization depends on correct handling of scope and binding throughout the expression tree. Reducing the captured environment must not remove a binding the lambda can reference.</p><p class="note">Source remains private in accordance with course policy.</p></div>
-    </section>
-    <div class="case-end"><a href="../work.html">← All work</a><a href="sis-modern.html">Next: Tufts SIS Modern →</a></div>
   </main>
-  <footer class="site-footer shell">
-    <nav class="footer-links" aria-label="Contact and profiles">
-      <a href="mailto:joellawore@gmail.com">Email</a>
-      <a href="../assets/joel-lawore-resume.pdf">Résumé <span class="file-type">(PDF)</span></a>
-      <a href="https://github.com/joellawore" rel="me">GitHub</a>
-      <a href="https://www.linkedin.com/in/joellawore" rel="me">LinkedIn</a>
-    </nav>
+
+  <footer class="colophon">
+    <ul role="list">
+      <li><a href="mailto:joellawore@gmail.com">joellawore@gmail.com</a></li>
+      <li><a rel="me" href="https://github.com/joellawore">GitHub</a></li>
+      <li><a rel="me" href="https://www.linkedin.com/in/joellawore/">LinkedIn</a></li>
+    </ul>
   </footer>
 </body>
 </html>

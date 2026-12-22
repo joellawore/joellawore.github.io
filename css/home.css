@@ -1,0 +1,236 @@
+/* The home page: an introduction, and two years drawn as stripes. */
+
+/* ---------- Introduction ---------- */
+
+.hello { padding-block: 1rem 2.5rem; }
+
+.hello img {
+  inline-size: clamp(7.5rem, 11vw, 10.5rem);
+  margin-block-end: clamp(1.25rem, 2.2vw, 1.9rem);
+}
+
+/* The heading and the first paragraph read as one run of text. */
+.opening { max-inline-size: calc(17.5 * var(--lede)); text-wrap: pretty; }
+.opening > * { display: inline; }
+
+.hello h1, .lede {
+  font-size: var(--lede);
+  line-height: 1.19;
+  letter-spacing: -0.013em;
+}
+
+.hello .aside {
+  margin-block-start: 1.1em;
+  max-inline-size: 35em;
+}
+
+@media (width >= 62rem) {
+  .hello { align-self: end; padding-block: 0 0.25rem; }
+}
+
+@media (width >= 62rem) and (height < 50rem) {
+  .hello img { inline-size: 6.5rem; margin-block-end: 1rem; }
+  .hello .aside { margin-block-start: 0.8em; }
+}
+
+/* ---------- The roll ----------
+
+   One row per month: May 2025 is month 1 and May 2027 is month 25. A stripe
+   for June and July 2026 is --from: 14; --to: 16, stopping where August starts.
+   Month 0 is the sliver before the chart begins and month 26 the one after, for
+   what was already going and what carries on. Stripes still under way fade out. */
+
+.roll { container: roll / inline-size; }
+
+/* 1cqi is 1% of the roll. The labels are as large as they can be with
+   "Co-president" still on one line. */
+.grid {
+  display: grid;
+  block-size: 100%;
+  font-size: clamp(0.825rem, 2.9cqi - 0.32rem, 1.125rem);
+  grid-template-columns: max(3.6rem, 4em) repeat(6, minmax(0, 1fr));
+  grid-template-rows: 2.1rem repeat(25, minmax(0, 1fr)) 3rem;
+  column-gap: 0.3rem;
+  padding-inline-start: 0.75rem;
+}
+
+.terms, .parts {
+  grid-area: 1 / 1 / -1 / -1;
+  display: grid;
+  grid-template: subgrid / subgrid;
+}
+
+.terms li {
+  grid-column: 1 / -1;
+  grid-row: calc(var(--from) + 1);
+  border-block-start: 1px solid var(--rule);
+  padding-block-start: 0.35rem;
+  font-size: max(0.825rem, 0.9em);
+  font-style: italic;
+  line-height: 1.25;
+  color: var(--soft);
+}
+
+.terms span { display: block; }
+
+.part {
+  grid-column: calc(var(--part) + 1);
+  grid-row: calc(var(--from) + 1) / calc(var(--to) + 1);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* as wide as the column, whatever the label */
+  container: part / size;
+}
+
+.stripe {
+  position: relative;
+  min-block-size: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-block: 1px;
+  padding: 0.5rem 0.15rem 0 0.4rem;
+  overflow: clip;
+  background: var(--cloth);
+  color: var(--on);
+  line-height: 1.22;
+  text-align: start;
+}
+
+.stripe b { font-weight: 400; }
+.stripe b, .stripe i { display: block; }
+
+.stripe:hover b, .part:has(:popover-open) .stripe b {
+  text-decoration: underline 1px;
+  text-underline-offset: 0.2em;
+}
+
+/* Already under way in May 2025. */
+.before .stripe { margin-block-start: 0; padding-block-start: 2.6rem; }
+
+/* Still going. */
+.ongoing .stripe { background: linear-gradient(var(--cloth) 72%, transparent); }
+
+/* Founding lead until May 2026, halfway down the stripe; co-president since. */
+.handover .stripe {
+  background: linear-gradient(var(--cloth) 50%, var(--paper) 50% calc(50% + 2px), var(--forest-light) calc(50% + 2px) 76%, transparent);
+}
+
+.handover .then { position: absolute; top: calc(50% + 0.6rem); }
+
+/* Too short for a name and a role, or short and too narrow for the role to
+   fit on one line: keep the name. */
+@container part (height < 3.25em) or ((height < 4.5em) and (width < 5.75em)) {
+  .stripe { justify-content: center; padding-block: 0; }
+  .stripe i { display: none; }
+}
+
+/* Too narrow for words across: turn them to run down the stripe. */
+@container roll (width < 34rem) {
+  .grid { grid-template-columns: 3.7rem repeat(6, minmax(0, 1fr)); column-gap: 0.25rem; font-size: 0.875rem; }
+  .terms li { font-size: 0.8125rem; }
+  .stripe { align-items: center; padding-inline: 0; }
+  .stripe > span:not(.unseen) { writing-mode: vertical-rl; text-orientation: sideways; white-space: nowrap; }
+
+  @container part (height < 4.2rem) {
+    .stripe { justify-content: center; padding-block: 0; }
+    .stripe i { display: none; }
+  }
+}
+
+@media (width >= 62rem) {
+  /* Turned labels need taller months: 48.1rem in all while the stage is under
+     34rem wide, 38rem once it isn't. */
+  .stage.pinned.roll { min-block-size: clamp(38rem, (34rem - var(--stage)) * 999, 48.1rem); }
+}
+
+@media (width < 62rem) {
+  .roll { padding-inline-start: var(--edge); overflow-x: auto; }
+  .grid { min-inline-size: 18rem; padding-inline-start: 0; grid-template-rows: 2.1rem repeat(25, 1.72rem) 3rem; }
+  .before .stripe { mask-image: linear-gradient(transparent, #000 2.1rem); }
+  .after .stripe { mask-image: linear-gradient(transparent, #000 2.1rem calc(100% - 3rem), transparent); }
+}
+
+/* ---------- Notes ----------
+
+   Each stripe opens its own note: the same cloth, pulled across the words. */
+
+.note {
+  position: fixed;
+  inset: auto 0 0;
+  inline-size: auto;
+  block-size: fit-content;
+  max-inline-size: none;
+  max-block-size: 82dvh;
+  margin: 0;
+  border: 0;
+  padding: 1.1rem var(--edge) 2rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--cloth);
+  color: var(--on);
+  font-size: var(--text);
+}
+
+.note:popover-open { display: grid; gap: 1.75rem; align-content: space-between; }
+
+.note-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.note-top button { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.note-top button:hover { text-decoration-thickness: 2px; }
+
+.note h3, .note .lede { font-size: clamp(1.4rem, 1rem + 1.25vw, 2.1rem); line-height: 1.25; letter-spacing: -0.01em; }
+.note h3 { margin-block-end: 0.6em; }
+.note h3 i { display: block; }
+.note .lede { max-inline-size: 24em; }
+.note .more { margin-block-start: 1.1em; }
+
+.note :focus-visible, .stripe:focus-visible { outline-color: var(--on); outline-offset: -5px; box-shadow: none; }
+.note a:focus-visible, .note button:focus-visible { outline-offset: 4px; }
+
+@media (width >= 62rem) {
+  .note {
+    inset: 0 var(--stage) 0 0;
+    block-size: auto;
+    max-block-size: none;
+    padding: var(--bar) var(--edge) 2.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .note {
+    --shut: inset(100% 0 0 0);
+    clip-path: var(--shut);
+    transition: clip-path 0.34s cubic-bezier(0.25, 0.8, 0.25, 1), display 0.34s allow-discrete, overlay 0.34s allow-discrete;
+  }
+  .note:popover-open {
+    clip-path: inset(0);
+    @starting-style { clip-path: var(--shut); }
+  }
+  @media (width >= 62rem) {
+    .note { --shut: inset(0 0 0 100%); }
+  }
+}
+
+/* ---------- Windows high contrast ---------- */
+
+@media (forced-colors: active) {
+  .part .stripe, .note { background: Canvas; border: 1px solid; }
+  .handover .then { top: 50%; left: 0; right: 0; padding: 0.6rem 0.15rem 0 0.4rem; border-top: 1px solid; }
+}
+
+/* ---------- Browsers from before popovers ----------
+
+   Every note, already open, in order. */
+
+@supports not selector(:popover-open) {
+  .terms, .stripe, .note-top button { display: none; }
+  .hello { align-self: start; padding-block-start: var(--drop); }
+  .roll, .part { container-type: normal; }
+  .grid, .parts, .part { display: block; min-inline-size: 0; }
+  .stage.pinned.roll { position: static; block-size: auto; min-block-size: 0; }
+  .note { position: static; max-block-size: none; margin-block-end: 0.3rem; clip-path: none; }
+}

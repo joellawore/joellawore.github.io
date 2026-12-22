@@ -3,48 +3,210 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Joel Lawore’s home on the web. Computer science and mathematics at Tufts, selected work, and notes on music and other interests.">
-  <meta name="theme-color" content="#f5f0e6" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#1e1613" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
   <title>Joel Lawore</title>
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
+  <meta name="description" content="Joel Lawore studies computer science and mathematics at Tufts, sings, and plays keys. Two years of work, study, fellowship, and music, drawn to scale.">
+  <meta name="theme-color" content="#d9e4ee" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#231712" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/castoro.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/castoro-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/home.css">
 </head>
-<body class="home">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header shell">
-    <a class="brand" href="index.html">Joel Lawore</a>
-    <nav class="nav" aria-label="Primary navigation">
-      <a href="index.html" aria-current="page">Home</a>
-      <a href="work.html">Work</a>
-      <a href="notes.html">Notes</a>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="masthead">
+    <a class="name" href="./" aria-current="page">Joel Lawore</a>
+    <nav aria-label="Site">
+      <ul role="list">
+        <li><a href="work.html">Work</a></li>
+        <li><a href="assets/joel-lawore-resume.pdf">Résumé</a></li>
+      </ul>
     </nav>
   </header>
-  <main id="main" class="shell" tabindex="-1">
-    <div class="home-content">
-      <div class="home-intro">
-        <div class="intro-copy">
-          <h1>Hello, I’m Joel.</h1>
-          <p class="home-lede">I study computer science and mathematics at Tufts.</p>
-          <p>Music is a large part of my life. I sing and play keys, with a background in live worship, and I listen mostly to alternative, rock, and soul. I’m also interested in philosophy and help lead a campus fellowship.</p>
-        </div>
-        <img class="portrait" src="assets/joel-lawore-320.webp" srcset="assets/joel-lawore-320.webp 320w, assets/joel-lawore-640.webp 640w" sizes="(max-width: 700px) 144px, 184px" width="320" height="400" alt="Joel Lawore" fetchpriority="high" decoding="async">
+
+  <main id="main">
+    <div class="words hello">
+      <picture>
+        <source type="image/avif" srcset="assets/joel-200.avif 200w, assets/joel-400.avif 400w, assets/joel-568.avif 568w" sizes="(width >= 62rem) 168px, 120px">
+        <img src="assets/joel-400.webp" srcset="assets/joel-200.webp 200w, assets/joel-400.webp 400w, assets/joel-568.webp 568w" sizes="(width >= 62rem) 168px, 120px" width="400" height="500" alt="Joel, smiling slightly, in a dark quarter-zip sweater over a striped shirt.">
+      </picture>
+      <div class="opening">
+        <h1>I’m Joel Lawore. </h1>
+        <p class="lede">I study computer science and mathematics at Tufts. Music is at the center of things: I&nbsp;sing, play keys, and have a background in live&nbsp;worship.</p>
       </div>
-      <section class="lately" aria-labelledby="lately">
-        <h2 id="lately">Lately</h2>
-        <div>
-          <p>I’ve been exploring music connected to Manchester, following an interest in the Smiths.</p>
-        </div>
-      </section>
+      <p class="aside">The stripes are two years of my life, drawn to scale. Pick one and I’ll tell you about it. They leave out philosophy, thrifting, and Arsenal.</p>
+      <p class="aside">If you’d rather see how I work, start with <a href="projects/defect-tracking.html">a morning sync between two defect trackers</a>, <a href="projects/uscheme.html">an interpreter that learned to carry less</a>, or <a href="projects/readability.html">a classifier whose score was too good</a>.</p>
     </div>
+
+    <section class="stage pinned roll" aria-labelledby="roll-title">
+      <h2 id="roll-title" class="unseen">Two years, from May 2025 to May 2027</h2>
+      <div class="grid">
+        <ol class="terms" aria-hidden="true">
+          <li style="--from:1">Summer <span>2025</span></li>
+          <li style="--from:5">Fall</li>
+          <li style="--from:9">Spring <span>2026</span></li>
+          <li style="--from:14">Summer</li>
+          <li style="--from:17">Fall</li>
+          <li style="--from:21">Spring <span>2027</span></li>
+          <li style="--from:26"></li>
+        </ol>
+
+        <ul class="parts" role="list">
+          <li class="part burgundy" style="--part:1; --from:1; --to:5">
+            <button class="stripe" type="button" popovertarget="wabtec-2025">
+              <span><b>Wabtec</b> <i>Intern</i></span>
+              <span class="unseen">May to August 2025</span>
+            </button>
+            <div class="note" id="wabtec-2025" popover>
+              <div class="note-top">
+                <p>May to August 2025</p>
+                <button type="button" popovertarget="wabtec-2025" popovertargetaction="hide">Close</button>
+              </div>
+              <div>
+                <h3>Wabtec <i>Engineering intern</i></h3>
+                <p class="lede">I wrote a Python script that copied defect updates from ClearQuest to GitLab every day, so the two agreed before the morning review. I showed it to senior leaders across the application teams and handed it to a <span class="keep">full-time</span> engineer.</p>
+                <p class="more"><a href="projects/defect-tracking.html">How the sync worked</a></p>
+              </div>
+            </div>
+          </li>
+
+          <li class="part olive" style="--part:1; --from:5; --to:10">
+            <button class="stripe" type="button" popovertarget="cs105">
+              <span><b>CS105</b> <i>Teaching assistant</i></span>
+              <span class="unseen">September 2025 to January 2026</span>
+            </button>
+            <div class="note" id="cs105" popover>
+              <div class="note-top">
+                <p>September 2025 to January 2026</p>
+                <button type="button" popovertarget="cs105" popovertargetaction="hide">Close</button>
+              </div>
+              <div>
+                <h3>CS105, Programming Languages <i>Teaching assistant</i></h3>
+                <p class="lede">I held office hours three times a week for a course of more than 150 students. We talked about functional programming, type systems, and how to build an interpreter.</p>
+                <p class="more">Never met a closure? <a href="projects/uscheme.html">There’s one drawn here.</a></p>
+              </div>
+            </div>
+          </li>
+
+          <li class="part burgundy" style="--part:1; --from:14; --to:16">
+            <button class="stripe" type="button" popovertarget="wabtec-2026">
+              <span><b>Wabtec</b> <i>Lead intern</i></span>
+              <span class="unseen">June to July 2026</span>
+            </button>
+            <div class="note" id="wabtec-2026" popover>
+              <div class="note-top">
+                <p>June to July 2026</p>
+                <button type="button" popovertarget="wabtec-2026" popovertargetaction="hide">Close</button>
+              </div>
+              <div>
+                <h3>Wabtec <i>Lead IT intern</i></h3>
+                <p class="lede">Back at Wabtec, I looked into why an AI rollout for customer-service cases had been reverted, and built the team’s first repeatable way to measure one. Separately, I led the winning team in the intern technology challenge.</p>
+                <p class="more"><a href="work.html#wabtec-2026">Both projects, in more detail</a></p>
+              </div>
+            </div>
+          </li>
+
+          <li class="part brown before" style="--part:2; --from:0; --to:26">
+            <button class="stripe" type="button" popovertarget="tufts">
+              <span><b>Tufts</b> <i>CS and math</i></span>
+              <span class="unseen">until May 2027</span>
+            </button>
+            <div class="note" id="tufts" popover>
+              <div class="note-top">
+                <p>Until May 2027</p>
+                <button type="button" popovertarget="tufts" popovertargetaction="hide">Close</button>
+              </div>
+              <div>
+                <h3>Tufts University</h3>
+                <p class="lede">Computer science and mathematics, with a minor in economics. I expect to graduate in May 2027.</p>
+                <p class="more">Four of <a href="work.html#projects">the projects on this site</a> began as coursework.</p>
+              </div>
+            </div>
+          </li>
+
+          <li class="part cream before after" style="--part:3; --from:0; --to:27">
+            <button class="stripe" type="button" popovertarget="music">
+              <span><b>Music</b> <i>Voice and keys</i></span>
+              <span class="unseen">throughout</span>
+            </button>
+            <div class="note" id="music" popover>
+              <div class="note-top">
+                <p>All the way through</p>
+                <button type="button" popovertarget="music" popovertargetaction="hide">Close</button>
+              </div>
+              <div>
+                <h3>Music</h3>
+                <p class="lede">I sing, play keys, and DJ, and I have a background in live worship. What I listen to is mostly alternative, rock, and soul.</p>
+              </div>
+            </div>
+          </li>
+
+          <li class="part forest handover" style="--part:4; --from:5; --to:21">
+            <button class="stripe" type="button" popovertarget="daily-flame">
+              <span><b>Daily Flame</b> <i>Founding lead</i></span>
+              <span class="then"><i>Co-president</i></span>
+              <span class="unseen">since September 2025</span>
+            </button>
+            <div class="note" id="daily-flame" popover>
+              <div class="note-top">
+                <p>Since September 2025</p>
+                <button type="button" popovertarget="daily-flame" popovertargetaction="hide">Close</button>
+              </div>
+              <div>
+                <h3>Tufts Daily Flame</h3>
+                <p class="lede">A campus fellowship of more than 100 students. I was its founding lead and became co-president in May 2026. I also founded Men of Iron, a weekly group that has grown from three or four men to between ten and fifteen.</p>
+              </div>
+            </div>
+          </li>
+
+          <li class="part navy" style="--part:5; --from:5; --to:14">
+            <button class="stripe" type="button" popovertarget="black-mens-group">
+              <span><b>Black Men’s Group</b> <i>Co-president</i></span>
+              <span class="unseen">September 2025 to May 2026</span>
+            </button>
+            <div class="note" id="black-mens-group" popover>
+              <div class="note-top">
+                <p>September 2025 to May 2026</p>
+                <button type="button" popovertarget="black-mens-group" popovertargetaction="hide">Close</button>
+              </div>
+              <div>
+                <h3>Tufts Black Men’s Group <i>Co-president</i></h3>
+                <p class="lede">One person had been running the whole group. I rebuilt it around a leadership team of seven, and Tufts’s Africana Center adopted the model.</p>
+              </div>
+            </div>
+          </li>
+
+          <li class="part sky ongoing" style="--part:6; --from:5; --to:21">
+            <button class="stripe" type="button" popovertarget="outreach">
+              <span><b>Tours and outreach</b></span>
+              <span class="unseen">since September 2025</span>
+            </button>
+            <div class="note" id="outreach" popover>
+              <div class="note-top">
+                <p>Since September 2025</p>
+                <button type="button" popovertarget="outreach" popovertargetaction="hide">Close</button>
+              </div>
+              <div>
+                <h3>Tours and outreach</h3>
+                <p class="lede">I give campus tours and sit on admissions panels, which means meeting more than 30 prospective students and family members a week. I also coordinated outreach and logistics across ten a cappella and dance groups for the Voices of Tufts Supershow.</p>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
   </main>
-  <footer class="site-footer shell">
-    <nav class="footer-links" aria-label="Contact and profiles">
-      <a href="mailto:joellawore@gmail.com">Email</a>
-      <a href="assets/joel-lawore-resume.pdf">Résumé <span class="file-type">(PDF)</span></a>
-      <a href="https://github.com/joellawore" rel="me">GitHub</a>
-      <a href="https://www.linkedin.com/in/joellawore" rel="me">LinkedIn</a>
-    </nav>
+
+  <footer class="colophon">
+    <ul role="list">
+      <li><a href="mailto:joellawore@gmail.com">joellawore@gmail.com</a></li>
+      <li><a rel="me" href="https://github.com/joellawore">GitHub</a></li>
+      <li><a rel="me" href="https://www.linkedin.com/in/joellawore/">LinkedIn</a></li>
+    </ul>
   </footer>
 </body>
 </html>
