@@ -3,210 +3,190 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
   <meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
   <title>Joel Lawore</title>
-  <meta name="description" content="Joel Lawore studies computer science and mathematics at Tufts, sings, and plays keys. Two years of work, study, fellowship, and music, drawn to scale.">
-  <meta name="theme-color" content="#d9e4ee" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#231712" media="(prefers-color-scheme: dark)">
+  <meta name="description" content="Joel Lawore studies computer science and mathematics at Tufts, graduates in May 2027, and is looking for software and forward-deployed engineering roles. He also sings, and DJs now and then.">
+  <meta name="theme-color" content="#faf8f0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#142320" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/castoro.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/castoro-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/record.css">
+  <link rel="stylesheet" href="css/sleeves.css">
   <link rel="stylesheet" href="css/home.css">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Joel Lawore">
+  <meta property="og:description" content="Joel Lawore studies computer science and mathematics at Tufts, graduates in May 2027, and is looking for software and forward-deployed engineering roles. He also sings, and DJs now and then.">
+  <meta property="og:url" content="https://www.joellawore.com/">
+  <meta property="og:image" content="https://www.joellawore.com/assets/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Joel Lawore’s portrait on a record sleeve, with the record sliding out.">
+  <meta name="twitter:card" content="summary_large_image">
 </head>
-<body>
+<body id="top">
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="masthead">
-    <a class="name" href="./" aria-current="page">Joel Lawore</a>
+  <header class="masthead wrap">
+    <a class="home-link" href="./" aria-label="Joel Lawore, home" aria-current="page">
+      <svg viewBox="0 5 53.5 44" width="53" height="44" aria-hidden="true"><use href="#jl"/></svg>
+    </a>
     <nav aria-label="Site">
       <ul role="list">
         <li><a href="work.html">Work</a></li>
+        <li><a href="about.html">About</a></li>
         <li><a href="assets/joel-lawore-resume.pdf">Résumé</a></li>
       </ul>
     </nav>
   </header>
 
   <main id="main">
-    <div class="words hello">
-      <picture>
-        <source type="image/avif" srcset="assets/joel-200.avif 200w, assets/joel-400.avif 400w, assets/joel-568.avif 568w" sizes="(width >= 62rem) 168px, 120px">
-        <img src="assets/joel-400.webp" srcset="assets/joel-200.webp 200w, assets/joel-400.webp 400w, assets/joel-568.webp 568w" sizes="(width >= 62rem) 168px, 120px" width="400" height="500" alt="Joel, smiling slightly, in a dark quarter-zip sweater over a striped shirt.">
-      </picture>
-      <div class="opening">
-        <h1>I’m Joel Lawore. </h1>
-        <p class="lede">I study computer science and mathematics at Tufts. Music is at the center of things: I&nbsp;sing, play keys, and have a background in live&nbsp;worship.</p>
-      </div>
-      <p class="aside">The stripes are two years of my life, drawn to scale. Pick one and I’ll tell you about it. They leave out philosophy, thrifting, and Arsenal.</p>
-      <p class="aside">If you’d rather see how I work, start with <a href="projects/defect-tracking.html">a morning sync between two defect trackers</a>, <a href="projects/uscheme.html">an interpreter that learned to carry less</a>, or <a href="projects/readability.html">a classifier whose score was too good</a>.</p>
-    </div>
-
-    <section class="stage pinned roll" aria-labelledby="roll-title">
-      <h2 id="roll-title" class="unseen">Two years, from May 2025 to May 2027</h2>
-      <div class="grid">
-        <ol class="terms" aria-hidden="true">
-          <li style="--from:1">Summer <span>2025</span></li>
-          <li style="--from:5">Fall</li>
-          <li style="--from:9">Spring <span>2026</span></li>
-          <li style="--from:14">Summer</li>
-          <li style="--from:17">Fall</li>
-          <li style="--from:21">Spring <span>2027</span></li>
-          <li style="--from:26"></li>
-        </ol>
-
-        <ul class="parts" role="list">
-          <li class="part burgundy" style="--part:1; --from:1; --to:5">
-            <button class="stripe" type="button" popovertarget="wabtec-2025">
-              <span><b>Wabtec</b> <i>Intern</i></span>
-              <span class="unseen">May to August 2025</span>
-            </button>
-            <div class="note" id="wabtec-2025" popover>
-              <div class="note-top">
-                <p>May to August 2025</p>
-                <button type="button" popovertarget="wabtec-2025" popovertargetaction="hide">Close</button>
-              </div>
-              <div>
-                <h3>Wabtec <i>Engineering intern</i></h3>
-                <p class="lede">I wrote a Python script that copied defect updates from ClearQuest to GitLab every day, so the two agreed before the morning review. I showed it to senior leaders across the application teams and handed it to a <span class="keep">full-time</span> engineer.</p>
-                <p class="more"><a href="projects/defect-tracking.html">How the sync worked</a></p>
-              </div>
-            </div>
-          </li>
-
-          <li class="part olive" style="--part:1; --from:5; --to:10">
-            <button class="stripe" type="button" popovertarget="cs105">
-              <span><b>CS105</b> <i>Teaching assistant</i></span>
-              <span class="unseen">September 2025 to January 2026</span>
-            </button>
-            <div class="note" id="cs105" popover>
-              <div class="note-top">
-                <p>September 2025 to January 2026</p>
-                <button type="button" popovertarget="cs105" popovertargetaction="hide">Close</button>
-              </div>
-              <div>
-                <h3>CS105, Programming Languages <i>Teaching assistant</i></h3>
-                <p class="lede">I held office hours three times a week for a course of more than 150 students. We talked about functional programming, type systems, and how to build an interpreter.</p>
-                <p class="more">Never met a closure? <a href="projects/uscheme.html">There’s one drawn here.</a></p>
-              </div>
-            </div>
-          </li>
-
-          <li class="part burgundy" style="--part:1; --from:14; --to:16">
-            <button class="stripe" type="button" popovertarget="wabtec-2026">
-              <span><b>Wabtec</b> <i>Lead intern</i></span>
-              <span class="unseen">June to July 2026</span>
-            </button>
-            <div class="note" id="wabtec-2026" popover>
-              <div class="note-top">
-                <p>June to July 2026</p>
-                <button type="button" popovertarget="wabtec-2026" popovertargetaction="hide">Close</button>
-              </div>
-              <div>
-                <h3>Wabtec <i>Lead IT intern</i></h3>
-                <p class="lede">Back at Wabtec, I looked into why an AI rollout for customer-service cases had been reverted, and built the team’s first repeatable way to measure one. Separately, I led the winning team in the intern technology challenge.</p>
-                <p class="more"><a href="work.html#wabtec-2026">Both projects, in more detail</a></p>
-              </div>
-            </div>
-          </li>
-
-          <li class="part brown before" style="--part:2; --from:0; --to:26">
-            <button class="stripe" type="button" popovertarget="tufts">
-              <span><b>Tufts</b> <i>CS and math</i></span>
-              <span class="unseen">until May 2027</span>
-            </button>
-            <div class="note" id="tufts" popover>
-              <div class="note-top">
-                <p>Until May 2027</p>
-                <button type="button" popovertarget="tufts" popovertargetaction="hide">Close</button>
-              </div>
-              <div>
-                <h3>Tufts University</h3>
-                <p class="lede">Computer science and mathematics, with a minor in economics. I expect to graduate in May 2027.</p>
-                <p class="more">Four of <a href="work.html#projects">the projects on this site</a> began as coursework.</p>
-              </div>
-            </div>
-          </li>
-
-          <li class="part cream before after" style="--part:3; --from:0; --to:27">
-            <button class="stripe" type="button" popovertarget="music">
-              <span><b>Music</b> <i>Voice and keys</i></span>
-              <span class="unseen">throughout</span>
-            </button>
-            <div class="note" id="music" popover>
-              <div class="note-top">
-                <p>All the way through</p>
-                <button type="button" popovertarget="music" popovertargetaction="hide">Close</button>
-              </div>
-              <div>
-                <h3>Music</h3>
-                <p class="lede">I sing, play keys, and DJ, and I have a background in live worship. What I listen to is mostly alternative, rock, and soul.</p>
-              </div>
-            </div>
-          </li>
-
-          <li class="part forest handover" style="--part:4; --from:5; --to:21">
-            <button class="stripe" type="button" popovertarget="daily-flame">
-              <span><b>Daily Flame</b> <i>Founding lead</i></span>
-              <span class="then"><i>Co-president</i></span>
-              <span class="unseen">since September 2025</span>
-            </button>
-            <div class="note" id="daily-flame" popover>
-              <div class="note-top">
-                <p>Since September 2025</p>
-                <button type="button" popovertarget="daily-flame" popovertargetaction="hide">Close</button>
-              </div>
-              <div>
-                <h3>Tufts Daily Flame</h3>
-                <p class="lede">A campus fellowship of more than 100 students. I was its founding lead and became co-president in May 2026. I also founded Men of Iron, a weekly group that has grown from three or four men to between ten and fifteen.</p>
-              </div>
-            </div>
-          </li>
-
-          <li class="part navy" style="--part:5; --from:5; --to:14">
-            <button class="stripe" type="button" popovertarget="black-mens-group">
-              <span><b>Black Men’s Group</b> <i>Co-president</i></span>
-              <span class="unseen">September 2025 to May 2026</span>
-            </button>
-            <div class="note" id="black-mens-group" popover>
-              <div class="note-top">
-                <p>September 2025 to May 2026</p>
-                <button type="button" popovertarget="black-mens-group" popovertargetaction="hide">Close</button>
-              </div>
-              <div>
-                <h3>Tufts Black Men’s Group <i>Co-president</i></h3>
-                <p class="lede">One person had been running the whole group. I rebuilt it around a leadership team of seven, and Tufts’s Africana Center adopted the model.</p>
-              </div>
-            </div>
-          </li>
-
-          <li class="part sky ongoing" style="--part:6; --from:5; --to:21">
-            <button class="stripe" type="button" popovertarget="outreach">
-              <span><b>Tours and outreach</b></span>
-              <span class="unseen">since September 2025</span>
-            </button>
-            <div class="note" id="outreach" popover>
-              <div class="note-top">
-                <p>Since September 2025</p>
-                <button type="button" popovertarget="outreach" popovertargetaction="hide">Close</button>
-              </div>
-              <div>
-                <h3>Tours and outreach</h3>
-                <p class="lede">I give campus tours and sit on admissions panels, which means meeting more than 30 prospective students and family members a week. I also coordinated outreach and logistics across ten a cappella and dance groups for the Voices of Tufts Supershow.</p>
-              </div>
-            </div>
-          </li>
+    <section class="album clock wrap" aria-labelledby="name">
+      <div class="intro">
+        <h1 id="name" class="name-travels">Joel Lawore</h1>
+        <p class="lede">I study computer science and mathematics at Tufts. I graduate in May 2027, and I’m looking for software engineering and <span class="keep">forward-deployed</span> engineering roles.</p>
+        <p class="lede">I also sing, and I DJ now and then. This record is two years of all of it, drawn to scale.</p>
+        <ul class="links plain" role="list">
+          <li><a href="work.html">See my work</a></li>
+          <li><a href="mailto:joellawore@gmail.com">Email me</a></li>
+          <li><a rel="me" href="https://github.com/joellawore">GitHub</a></li>
+          <li><a rel="me" href="https://www.linkedin.com/in/joellawore/">LinkedIn</a></li>
         </ul>
       </div>
+
+      <div class="sleeve">
+        <picture>
+          <source type="image/avif" srcset="assets/joel-480.avif 480w, assets/joel-800.avif 800w, assets/joel-1024.avif 1024w" sizes="(width >= 60rem) 35vw, 70vw">
+          <img src="assets/joel-800.webp" srcset="assets/joel-480.webp 480w, assets/joel-800.webp 800w, assets/joel-1024.webp 1024w" sizes="(width >= 60rem) 35vw, 70vw" width="800" height="800" fetchpriority="high" style="view-transition-name:portrait" alt="Joel, smiling slightly, in a dark quarter-zip sweater over a striped shirt.">
+        </picture>
+        <p class="plain">Scroll to take the record out.</p>
+      </div>
+
+      <div class="deck" aria-hidden="true">
+        <div class="pin">
+          <p class="month"></p>
+          <div class="lift"><div class="slip">
+            <div class="record">
+              <div class="turning">
+                <svg viewBox="-100 -100 200 200">
+                  <g transform="rotate(-90) scale(1 -1)">
+                    <circle class="arc wabtec" pathLength="24"/><circle class="arc again wabtec" pathLength="24"/>
+                    <circle class="arc cs105" pathLength="24"/>
+                    <circle class="arc tufts" pathLength="24"/><circle class="arc ahead tufts" pathLength="24"/>
+                    <circle class="arc flame" pathLength="24"/>
+                    <circle class="arc bmg" pathLength="24"/>
+                    <circle class="arc tours" pathLength="24"/>
+                    <circle class="arc music" pathLength="24"/><circle class="arc ahead music" pathLength="24"/>
+                  </g>
+                  <circle class="label-paper" r="33.4"/>
+                  <circle class="label-ring" r="28.4"/>
+                  <g class="label-print">
+                    <use href="#jl" x="-8.4" y="-20.5" width="17.4" height="16.8"/>
+                    <text y="13.6">Two Years</text>
+                    <text class="fine" y="19.2">One bar a month</text>
+                  </g>
+                  <circle r="1.15" fill="var(--paper)"/>
+                  <path id="run-out" fill="none" d="M0 -36.2A36.2 36.2 0 1 1 -.01 -36.2"/>
+                  <text class="etched"><textPath href="#run-out">no javascript was used in the making of this record</textPath></text>
+                </svg>
+              </div>
+              <div class="grooves"></div>
+              <div class="light"></div>
+              <div class="needle"></div>
+              <div class="rings">
+                <label class="wabtec" for="p-wabtec" title="Wabtec"></label>
+                <label class="cs105" for="p-cs105" title="CS 105"></label>
+                <label class="tufts" for="p-tufts" title="Tufts"></label>
+                <label class="flame" for="p-flame" title="Daily Flame"></label>
+                <label class="bmg" for="p-bmg" title="Black Men’s Group"></label>
+                <label class="tours" for="p-tours" title="Tours and outreach"></label>
+                <label class="music" for="p-music" title="Music"></label>
+                <a class="run-out" href="colophon.html" tabindex="-1" title="How this works without JavaScript"></a>
+                <label class="centre" for="p-whole" title="The whole record"></label>
+              </div>
+            </div>
+          </div></div>
+        </div>
+      </div>
+
+      <section class="credits" id="record" aria-labelledby="record-title">
+        <h2 id="record-title">Two years, one turn</h2>
+        <p>Each ring is something I’ve been part of between May 2025 and May 2027. The groove starts where I did and stops where I stopped. The faint stretch at the end hasn’t happened yet.</p>
+
+        <div class="play">
+          <div class="player"><audio controls controlslist="nodownload noplaybackrate noremoteplayback" preload="none" src="assets/audio/two-years.mp3" aria-label="Two years, played in 50 seconds"></audio></div>
+          <p>Play it. Every ring is an instrument, and it comes in when I did. One bar is one month.</p>
+        </div>
+
+        <fieldset class="parts">
+          <legend class="unseen">Pick a part to hear about it</legend>
+          <label class="part whole"><input type="radio" name="part" id="p-whole" value="whole" checked><span>The whole record</span><small aria-hidden="true">Played by</small></label>
+          <label class="part sounds wabtec"><input type="radio" name="part" id="p-wabtec" value="wabtec"><span>Wabtec</span><i>drums</i></label>
+          <label class="part sounds cs105"><input type="radio" name="part" id="p-cs105" value="cs105"><span>CS 105</span><i>marimba</i></label>
+          <label class="part sounds tufts"><input type="radio" name="part" id="p-tufts" value="tufts"><span>Tufts</span><i>bass</i></label>
+          <label class="part sounds flame"><input type="radio" name="part" id="p-flame" value="flame"><span>Daily Flame</span><i>voices</i></label>
+          <label class="part sounds bmg"><input type="radio" name="part" id="p-bmg" value="bmg"><span>Black Men’s Group</span><i>cello</i></label>
+          <label class="part sounds tours"><input type="radio" name="part" id="p-tours" value="tours"><span>Tours and outreach</span><i>shaker</i></label>
+          <label class="part sounds music"><input type="radio" name="part" id="p-music" value="music"><span>Music</span><i>keys</i></label>
+        </fieldset>
+
+        <div class="notes" aria-live="polite">
+          <div class="note whole"><p>Pick a part and the record turns to where it starts. A filled dot means it’s playing at that point.</p></div>
+          <div class="note wabtec"><p>Two summers. In the first I kept <a href="projects/defect-tracking.html">two defect trackers in agreement</a>. In the second I came back as lead intern and worked out <a href="projects/ai-evaluation.html">why an AI rollout had been reverted</a>.</p></div>
+          <div class="note cs105"><p>I was a teaching assistant for Programming Languages, a course of more than 150 students. I held office hours three times a week on functional programming, type systems, and how to build an interpreter.</p></div>
+          <div class="note tufts"><p>Computer science and mathematics, with a minor in economics. I’d started before the needle came down, and I expect to finish in May 2027.</p></div>
+          <div class="note flame"><p>A campus fellowship of more than 100 students. I was its founding lead and became co-president in May 2026. I also founded Men of Iron, a weekly group that grew from three or four men to between ten and fifteen.</p></div>
+          <div class="note bmg"><p>As co-president of the Tufts Black Men’s Group, I took something one person had been running alone and rebuilt it around a team of seven. The Africana Center adopted the model.</p></div>
+          <div class="note tours"><p>I give campus tours and sit on admissions panels, which means meeting more than 30 prospective students and family members a week. I also helped ten a cappella and dance groups put on the Voices of Tufts Supershow.</p></div>
+          <div class="note music"><p>It’s the ring closest to the center. I’m a singer first, from choir and a cappella in high school, and an avid listener. I DJ now and then, and I’m teaching myself acoustic guitar. There’s <a href="about.html#keys">a keyboard</a> on the About page for anyone who plays.</p></div>
+        </div>
+      </section>
+    </section>
+
+    <section class="singles wrap" aria-labelledby="selected">
+      <div class="section-head">
+        <h2 id="selected">Selected work</h2>
+        <p class="plain"><a href="work.html">All seven projects</a></p>
+      </div>
+      <ul role="list">
+        <li><a href="projects/ai-evaluation.html">
+          <span class="single" style="--stamp:#d39a3f; view-transition-name:ai-evaluation"><img src="assets/covers/ai-evaluation.svg" width="400" height="400" alt=""></span>
+          <h3>Measuring an AI rollout</h3>
+          <p>An AI that sorted 1,000 cases a day had been switched off. I found out why, and built a way to score the next one.</p>
+          <p class="plain">Wabtec, summer 2026</p>
+        </a></li>
+        <li><a href="projects/defect-tracking.html">
+          <span class="single" style="--stamp:#8fb0bf; view-transition-name:defect-tracking"><img src="assets/covers/defect-tracking.svg" width="400" height="400" alt=""></span>
+          <h3>Keeping two defect trackers in sync</h3>
+          <p>A daily script that made the second tracker agree with the first, before the morning review.</p>
+          <p class="plain">Wabtec, summer 2025</p>
+        </a></li>
+        <li><a href="projects/uscheme.html">
+          <span class="single" style="--stamp:#e9dfc8; view-transition-name:uscheme"><img src="assets/covers/uscheme.svg" width="400" height="400" alt=""></span>
+          <h3>Leaner closures in µScheme</h3>
+          <p>An interpreter that learned to carry less. One benchmark went from 5.14 seconds to 1.35.</p>
+          <p class="plain">Programming languages</p>
+        </a></li>
+        <li><a href="projects/readability.html">
+          <span class="single" style="view-transition-name:readability"><img src="assets/covers/readability.svg" width="400" height="400" alt=""></span>
+          <h3>A score too good to trust</h3>
+          <p>My classifier scored 0.82. Then I found out it had been tested on books it had already seen.</p>
+          <p class="plain">Machine learning</p>
+        </a></li>
+      </ul>
     </section>
   </main>
 
-  <footer class="colophon">
-    <ul role="list">
-      <li><a href="mailto:joellawore@gmail.com">joellawore@gmail.com</a></li>
-      <li><a rel="me" href="https://github.com/joellawore">GitHub</a></li>
-      <li><a rel="me" href="https://www.linkedin.com/in/joellawore/">LinkedIn</a></li>
-    </ul>
+  <footer class="colophon-line wrap">
+    <a href="mailto:joellawore@gmail.com">joellawore@gmail.com</a>
+    <a href="colophon.html">How this works without JavaScript</a>
   </footer>
+
+  <svg hidden aria-hidden="true">
+    <symbol id="jl" viewBox="0 0 56 54" overflow="visible">
+      <path d="M6 5h26v1.7c-6.6.5-7.6 1.7-7.6 6.2v19c0 11-5.9 17.2-14.3 17.2-5 0-9-2.9-9-7.1 0-2.7 1.8-4.6 4.2-4.6 2.3 0 4 1.7 4 4 0 2-1.4 3-1.4 4.2 0 1 1.1 1.6 2.9 1.6 4.1 0 6-3.8 6-11.7V12.9c0-4.5-1.3-5.7-10.8-6.2Z"/>
+      <path d="M26.8 12.6h19v1.6c-6.3.7-7.8 1.4-7.8 5.6v21.7c0 3.5.9 4.5 4.3 4.5 5.4 0 8.8-2.8 11-10l1.6.2L53.3 48H21v-1.5c7.3-.6 9.5-1.7 9.5-6.4V19.8c0-4.2-.7-5-3.7-5.6Z"/>
+    </symbol>
+  </svg>
 </body>
 </html>

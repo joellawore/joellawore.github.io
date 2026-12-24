@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- The stack, its limit, and a block of state that doesn't fit above it. -->
+  <rect width="400" height="400" fill="#d39a3f"/>
+  <g fill="#1d1f1c"><rect x="56" y="0" width="132" height="34"/><rect x="56" y="40" width="132" height="34"/><rect x="56" y="80" width="132" height="168"/></g>
+  <rect x="56" y="248" width="132" height="152" fill="#b8522f"/>
+  <path stroke="#1d1f1c" stroke-width="5" d="M0 248h400"/>
+  <rect x="225" y="47" width="119" height="158" fill="none" stroke="#1d1f1c" stroke-width="2" stroke-dasharray="7 6"/>
+</svg>

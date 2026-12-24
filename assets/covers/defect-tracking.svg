@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- One stripe per defect, one half per tracker. Two of the five disagree. -->
+  <rect width="400" height="400" fill="#8fb0bf"/>
+  <rect x="0" y="0" width="197" height="77" fill="#3c5a72"/><rect x="203" y="0" width="197" height="77" fill="#3c5a72"/>
+  <rect x="0" y="80" width="197" height="77" fill="#d39a3f"/><rect x="203" y="80" width="197" height="77" fill="#e9dfc8"/>
+  <rect x="0" y="160" width="197" height="77" fill="#75503f"/><rect x="203" y="160" width="197" height="77" fill="#75503f"/>
+  <rect x="0" y="240" width="197" height="77" fill="#e9dfc8"/><rect x="203" y="240" width="197" height="77" fill="#3c5a72"/>
+  <rect x="0" y="320" width="197" height="77" fill="#b8522f"/><rect x="203" y="320" width="197" height="77" fill="#b8522f"/>
+</svg>

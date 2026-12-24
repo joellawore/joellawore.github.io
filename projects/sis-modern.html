@@ -3,83 +3,134 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
   <meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
   <title>Tufts SIS Modern, Joel Lawore</title>
-  <meta name="description" content="A reversible CSS layer that modernizes the look of Tufts’s PeopleSoft student system and leaves its behavior alone.">
-  <meta name="theme-color" content="#d9e4ee" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#231712" media="(prefers-color-scheme: dark)">
+  <meta name="description" content="A reversible CSS layer that changes how the Tufts student information system looks and leaves how it behaves alone.">
+  <meta name="theme-color" content="#faf8f0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#142320" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-  <link rel="preload" href="../assets/fonts/castoro.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../assets/fonts/castoro-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/base.css">
-  <link rel="stylesheet" href="../css/work.css">
+  <link rel="stylesheet" href="../css/sleeves.css">
+  <link rel="stylesheet" href="../css/project.css">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tufts SIS Modern, Joel Lawore">
+  <meta property="og:description" content="A reversible CSS layer that changes how the Tufts student information system looks and leaves how it behaves alone.">
+  <meta property="og:url" content="https://www.joellawore.com/projects/sis-modern.html">
+  <meta property="og:image" content="https://www.joellawore.com/assets/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Joel Lawore’s portrait on a record sleeve, with the record sliding out.">
+  <meta name="twitter:card" content="summary_large_image">
 </head>
-<body>
+<body id="top">
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="masthead">
-    <a class="name" href="../">Joel Lawore</a>
+  <header class="masthead wrap">
+    <a class="home-link" href="../">
+      <svg viewBox="0 5 53.5 44" width="53" height="44" aria-hidden="true"><use href="#jl"/></svg>
+      <span class="name-travels">Joel Lawore</span>
+    </a>
     <nav aria-label="Site">
       <ul role="list">
-        <li><a href="../work.html">Work</a></li>
+        <li><a href="../work.html" aria-current="true">Work</a></li>
+        <li><a href="../about.html">About</a></li>
         <li><a href="../assets/joel-lawore-resume.pdf">Résumé</a></li>
       </ul>
     </nav>
   </header>
 
   <main id="main">
-    <header class="words page head">
-      <h1>Tufts SIS Modern</h1>
-      <p class="standfirst">A reversible stylesheet for the student information system: a new look, with the same system underneath.</p>
-      <p class="facts">Interface project. CSS, written in Stylus.</p>
+    <header class="study-head wrap">
+      <div>
+        <p class="plain quiet">Tufts, interface design</p>
+        <h1>Tufts SIS Modern</h1>
+        <p class="lede">I wanted to change how the Tufts student information system looked and keep every step students already knew. So it’s a layer that sits on top, and comes off again.</p>
+        <p class="facts plain quiet">CSS and Stylus.</p>
+      </div>
+      <span class="single" style="--stamp:#e9dfc8; view-transition-name:sis-modern"><img src="../assets/covers/sis-modern.svg" width="400" height="400" alt="The left half is crowded with thin lines. The right half has five thick ones."></span>
     </header>
 
-    <figure class="stage pinned figure">
-      <fieldset class="switch">
-        <legend class="unseen">Show the table</legend>
-        <label><input type="radio" name="layer" value="first" checked>Layer off</label>
-        <label><input type="radio" name="layer" value="second">Layer on</label>
-      </fieldset>
-      <div class="screen" style="view-transition-name:sis-modern">
-        <table>
-          <caption>My Class Schedule</caption>
-          <thead>
-            <tr><th scope="col">Class</th><th scope="col">Days</th><th scope="col">Starts</th><th scope="col">Status</th></tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row">Linear Algebra</th><td>Mo We</td><td>10:30</td><td>Enrolled</td></tr>
-            <tr><th scope="row">Algorithms</th><td>Tu Th</td><td>1:30</td><td>Enrolled</td></tr>
-            <tr><th scope="row">Microeconomics</th><td>Mo We Fr</td><td>9:30</td><td>Waitlisted</td></tr>
-            <tr><th scope="row">Ethics</th><td>Th</td><td>3:00</td><td>Enrolled</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <figcaption>
-        <p>Made up for this page, not a screenshot. The HTML is the same in both.</p>
-      </figcaption>
-    </figure>
+    <div class="wrap">
+      <figure class="plate layers">
+        <form class="controls">
+          <h2>One layer, in parts</h2>
+          <div>
+            <label class="tick"><input type="checkbox" name="part" value="nav">Navigation</label>
+            <label class="tick"><input type="checkbox" name="part" value="table">Tables</label>
+            <label class="tick"><input type="checkbox" name="part" value="form">Forms</label>
+            <label class="tick"><input type="checkbox" name="part" value="dark">Dark mode</label>
+          </div>
+          <button class="press" type="reset">Take it all off</button>
+        </form>
 
-    <div class="words page body">
-      <h2>The constraint</h2>
-      <p>SIS is the PeopleSoft system behind student records at Tufts. This project updates how it looks, and leaves its behavior and navigation exactly as they were.</p>
+        <div class="drawing">
+          <p class="unseen">A made-up student page with a row of links, a table of four classes, and a search form. Each checkbox restyles one part of it.</p>
+          <div class="screen" inert>
+            <ul class="s-nav"><li>Home</li><li>Self Service</li><li>Class Schedule</li><li>Sign out</li></ul>
+            <table class="s-table">
+              <caption>My Class Schedule</caption>
+              <thead><tr><th scope="col">Class</th><th scope="col">Days</th><th scope="col">Starts</th><th scope="col">Status</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Linear Algebra</th><td>Mo We</td><td>10:30</td><td>Enrolled</td></tr>
+                <tr><th scope="row">Algorithms</th><td>Tu Th</td><td>1:30</td><td>Enrolled</td></tr>
+                <tr><th scope="row">Microeconomics</th><td>Mo We Fr</td><td>9:30</td><td>Waitlisted</td></tr>
+                <tr><th scope="row">Ethics</th><td>Th</td><td>3:00</td><td>Enrolled</td></tr>
+              </tbody>
+            </table>
+            <div class="s-form"><label>Subject <input type="text" value="Philosophy" readonly></label><label>Term <input type="text" value="Spring 2027" readonly></label><button type="button">Search</button></div>
+          </div>
+        </div>
 
-      <h2>The layer</h2>
-      <p>The project is a layer of CSS, written in <button class="gloss" type="button" popovertarget="g-stylus">Stylus</button><span class="gloss-note" id="g-stylus" popover>A language that compiles to CSS, with conveniences for reusing values and splitting styles into files.</span>, that sits on top of the system’s own pages. Shared tokens hold the values that repeat. Separate modules cover separate parts, so a change to one stays there. Take the layer away and the original comes back.</p>
+        <figcaption>
+          <p>The page underneath never changes. Dark mode only swaps the shared values, so the parts that use them follow and the parts that don’t stay as they were.</p>
+          <small>Made up for this page, not a screenshot.</small>
+        </figcaption>
+      </figure>
 
-      <h2>What I can’t show</h2>
-      <p>I have no usability or performance measurements, so I’m not reporting a result. The real screens are behind a login, so they aren’t here either. The table on this page is a stand-in. Its switch changes only CSS, which is all the project does.</p>
+      <section class="chapter">
+        <h2>A layer on top</h2>
+        <div>
+          <p>SIS runs on PeopleSoft. It still supplies the pages, handles the forms, and decides where every link goes. My CSS is applied over that, so turning it off brings the original straight back.</p>
+        </div>
+      </section>
 
-      <p class="onward">Next: <a href="readability.html">Readability classification</a>. Or see <a href="../work.html#projects">all the projects</a>.</p>
+      <section class="chapter">
+        <h2>Shared values, separate parts</h2>
+        <div>
+          <p>The values that repeat across pages live in one set of variables. The rules that use them are split into modules, so a change to one part of SIS stays in that part.</p>
+          <p>The tradeoff is that my selectors depend on markup I don’t control. When a PeopleSoft page changes, the module for it may need another look.</p>
+        </div>
+      </section>
+
+      <section class="chapter">
+        <h2>What I can claim</h2>
+        <div>
+          <p>I could switch between the two presentations and keep the same navigation and behavior. I didn’t measure whether anyone finished a task faster, or whether pages loaded any differently.</p>
+          <p>The real screens are behind a login, so they aren’t here either.</p>
+        </div>
+      </section>
+
+      <nav class="onward" aria-label="More projects">
+        <p class="plain"><a href="../work.html#projects">All projects</a></p>
+        <a class="next" href="universal-machine.html">
+          <span class="single" style="view-transition-name:universal-machine"><img src="../assets/covers/universal-machine.svg" width="400" height="400" alt=""></span>
+          <span><span class="plain quiet">Next</span><strong>Universal Machine</strong></span>
+        </a>
+      </nav>
     </div>
   </main>
 
-  <footer class="colophon">
-    <ul role="list">
-      <li><a href="mailto:joellawore@gmail.com">joellawore@gmail.com</a></li>
-      <li><a rel="me" href="https://github.com/joellawore">GitHub</a></li>
-      <li><a rel="me" href="https://www.linkedin.com/in/joellawore/">LinkedIn</a></li>
-    </ul>
+  <footer class="colophon-line wrap">
+    <a href="mailto:joellawore@gmail.com">joellawore@gmail.com</a>
+    <a href="../colophon.html">How this works without JavaScript</a>
   </footer>
+
+  <svg hidden aria-hidden="true">
+    <symbol id="jl" viewBox="0 0 56 54" overflow="visible">
+      <path d="M6 5h26v1.7c-6.6.5-7.6 1.7-7.6 6.2v19c0 11-5.9 17.2-14.3 17.2-5 0-9-2.9-9-7.1 0-2.7 1.8-4.6 4.2-4.6 2.3 0 4 1.7 4 4 0 2-1.4 3-1.4 4.2 0 1 1.1 1.6 2.9 1.6 4.1 0 6-3.8 6-11.7V12.9c0-4.5-1.3-5.7-10.8-6.2Z"/>
+      <path d="M26.8 12.6h19v1.6c-6.3.7-7.8 1.4-7.8 5.6v21.7c0 3.5.9 4.5 4.3 4.5 5.4 0 8.8-2.8 11-10l1.6.2L53.3 48H21v-1.5c7.3-.6 9.5-1.7 9.5-6.4V19.8c0-4.2-.7-5-3.7-5.6Z"/>
+    </symbol>
+  </svg>
 </body>
 </html>

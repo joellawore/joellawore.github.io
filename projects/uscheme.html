@@ -3,94 +3,157 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
   <meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
-  <title>µScheme closures, Joel Lawore</title>
-  <meta name="description" content="What a closure is, and how keeping only its free variables took one µScheme interpreter benchmark from 5.14 seconds to 1.35.">
-  <meta name="theme-color" content="#d9e4ee" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#231712" media="(prefers-color-scheme: dark)">
+  <title>Leaner closures in µScheme, Joel Lawore</title>
+  <meta name="description" content="Teaching an interpreter to keep only the names a function uses. One course benchmark went from 5.14 seconds to 1.35.">
+  <meta name="theme-color" content="#faf8f0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#142320" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-  <link rel="preload" href="../assets/fonts/castoro.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../assets/fonts/castoro-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/base.css">
-  <link rel="stylesheet" href="../css/work.css">
+  <link rel="stylesheet" href="../css/sleeves.css">
+  <link rel="stylesheet" href="../css/project.css">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Leaner closures in µScheme, Joel Lawore">
+  <meta property="og:description" content="Teaching an interpreter to keep only the names a function uses. One course benchmark went from 5.14 seconds to 1.35.">
+  <meta property="og:url" content="https://www.joellawore.com/projects/uscheme.html">
+  <meta property="og:image" content="https://www.joellawore.com/assets/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Joel Lawore’s portrait on a record sleeve, with the record sliding out.">
+  <meta name="twitter:card" content="summary_large_image">
 </head>
-<body>
+<body id="top">
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="masthead">
-    <a class="name" href="../">Joel Lawore</a>
+  <header class="masthead wrap">
+    <a class="home-link" href="../">
+      <svg viewBox="0 5 53.5 44" width="53" height="44" aria-hidden="true"><use href="#jl"/></svg>
+      <span class="name-travels">Joel Lawore</span>
+    </a>
     <nav aria-label="Site">
       <ul role="list">
-        <li><a href="../work.html">Work</a></li>
+        <li><a href="../work.html" aria-current="true">Work</a></li>
+        <li><a href="../about.html">About</a></li>
         <li><a href="../assets/joel-lawore-resume.pdf">Résumé</a></li>
       </ul>
     </nav>
   </header>
 
   <main id="main">
-    <header class="words page head">
-      <h1>µScheme closures</h1>
-      <p class="standfirst">A function only needs the names it mentions. Teaching an interpreter that took one benchmark from 5.14 seconds to 1.35.</p>
-      <p class="facts">Course project. Standard ML.</p>
+    <header class="study-head wrap">
+      <div>
+        <p class="plain quiet">Tufts, programming languages</p>
+        <h1>Leaner closures in µScheme</h1>
+        <p class="lede">A function only needs to remember the names it uses. Teaching an interpreter that took one benchmark from 5.14 seconds to 1.35.</p>
+        <p class="facts plain quiet">Course project. Standard ML.</p>
+      </div>
+      <span class="single" style="--stamp:#e9dfc8; view-transition-name:uscheme"><img src="../assets/covers/uscheme.svg" width="400" height="400" alt="Nested square outlines closing in on a solid square a quarter of their size."></span>
     </header>
 
-    <figure class="stage pinned figure">
-      <fieldset class="switch">
-        <legend class="unseen">Show what the closure keeps</legend>
-        <label><input type="radio" name="keeps" value="first" checked>Everything in scope</label>
-        <label><input type="radio" name="keeps" value="second">Only what it uses</label>
-      </fieldset>
-      <pre class="code"><code>(define scaler (factor)
+    <div class="wrap">
+      <figure class="plate scope">
+        <div class="controls">
+          <h2>What does it keep?</h2>
+          <fieldset class="switch">
+            <legend class="unseen">What the closure keeps</legend>
+            <label><input type="radio" name="keeps" value="first" checked>Everything in scope</label>
+            <label><input type="radio" name="keeps" value="second">Only what it uses</label>
+          </fieldset>
+          <pre class="code"><code>(define scaler (factor)
   (let ([unit 'cm] [places 2])
     (lambda (x) (<mark>*</mark> <mark>factor</mark> x))))</code></pre>
-      <ul class="names" role="list" aria-label="Names the closure keeps" style="view-transition-name:uscheme">
-        <li class="burgundy">factor</li>
-        <li class="burgundy unused">unit</li>
-        <li class="burgundy unused">places</li>
-        <li class="brown">*</li>
-        <li class="brown unused">+</li>
-        <li class="brown unused">cons</li>
-        <li class="brown unused">map</li>
-        <li class="brown unused">filter</li>
-        <li class="brown unused rest">and every other top-level name</li>
-      </ul>
-      <figcaption>
-        <p>A small example written for this page.</p>
-        <div role="status">
-          <p class="first-only">The closure made by the last line keeps three local names and every <span class="keep">top-level</span> one.</p>
-          <p class="second-only">The closure keeps two names, <code>factor</code> and <code>*</code>. The dashed ones are left behind.</p>
         </div>
-      </figcaption>
-    </figure>
 
-    <div class="words page body">
-      <h2>What a closure is</h2>
-      <p>In a language like Scheme, you can make a function in one place and call it in another. To work when it’s called, the function has to remember the variables that were around it when it was made. The function plus what it remembers is a closure.</p>
+        <div class="drawing frames">
+          <div class="frame">
+            <p>Top level</p>
+            <ul role="list"><li>*</li><li class="unused">+</li><li class="unused">cons</li><li class="unused">map</li><li class="unused">filter</li><li class="unused">append</li><li class="unused more">and the rest</li></ul>
+            <div class="frame">
+              <p>Inside <code>scaler</code></p>
+              <ul role="list"><li>factor</li></ul>
+              <div class="frame">
+                <p>Inside <code>let</code></p>
+                <ul role="list"><li class="unused">unit</li><li class="unused">places</li></ul>
+                <div class="closure"><p>The function made here</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
 
-      <h2>What it was carrying</h2>
-      <p>The interpreter took the simple route. Every closure held on to everything in scope, whether the function used it or not.</p>
+        <figcaption aria-live="polite">
+          <div class="says">
+            <p class="first">The function on the last line carries three local names and every top-level one, wherever it goes.</p>
+            <p class="second">It carries two: <code>factor</code> and <code>*</code>. Those are the only names it mentions that it doesn’t define itself.</p>
+          </div>
+          <small>A small example written for this page.</small>
+        </figcaption>
+      </figure>
 
-      <h2>The change</h2>
-      <p>I added a recursive analysis that walks through a function’s body and collects its <button class="gloss" type="button" popovertarget="g-free">free variables</button><span class="gloss-note" id="g-free" popover>The names a function uses but doesn’t define itself. Its own parameters don’t count.</span>. A closure now keeps only those. Each name still means what it meant where the function was written, the rule called <button class="gloss" type="button" popovertarget="g-scope">lexical scope</button><span class="gloss-note" id="g-scope" popover>You can tell what a name refers to by reading the code around it, without knowing who called the function.</span>, so programs behave as they did before.</p>
+      <section class="chapter">
+        <h2>What a closure is</h2>
+        <div>
+          <p>In a language like Scheme you can make a function in one place and call it in another. To work when it’s called, it has to remember the variables that were around when it was made. The function plus what it remembers is a closure.</p>
+        </div>
+      </section>
 
-      <h2>The result</h2>
-      <dl class="measures">
-        <div class="brown" style="--share:1"><dt>Before</dt><dd>5.14 s</dd></div>
-        <div class="burgundy" style="--share:0.2626"><dt>After</dt><dd>1.35 s</dd></div>
-      </dl>
-      <p>That’s about 74% less time on the assignment benchmark. It’s one benchmark, and I don’t have the hardware details or the variation between runs, so it isn’t a claim about programs in general.</p>
+      <section class="chapter">
+        <h2>What it was carrying</h2>
+        <div>
+          <p>The interpreter took the simple route. Every closure held on to everything in scope, whether the function used it or not.</p>
+        </div>
+      </section>
 
-      <p class="onward">Next: <a href="sis-modern.html">Tufts SIS Modern</a>. Or see <a href="../work.html#projects">all the projects</a>.</p>
+      <section class="chapter">
+        <h2>The change</h2>
+        <div>
+          <p>I added a recursive analysis that walks the expression tree and collects a function’s <button class="gloss" type="button" popovertarget="g-free">free variables</button><span class="gloss-note" id="g-free" popover>The names a function uses but doesn’t define itself. Its own parameters don’t count.</span>. A closure now keeps only those. Each name still means what it meant where the function was written, the rule called <button class="gloss" type="button" popovertarget="g-scope">lexical scope</button><span class="gloss-note" id="g-scope" popover>You can tell what a name refers to by reading the code around it, without knowing who called the function.</span>, so programs behave as they did before.</p>
+        </div>
+      </section>
+
+      <figure class="plate race">
+        <div class="controls">
+          <h2>How much faster is that?</h2>
+          <label class="press go"><input class="unseen" type="checkbox"><span class="start">Run both, in real time</span><span class="stop">Reset</span></label>
+        </div>
+        <div class="drawing">
+          <dl class="laps">
+            <div style="--time:5.14s; --share:1; --hundredths:514"><dt>Everything in scope</dt><dd>5.14 s</dd></div>
+            <div style="--time:1.35s; --share:.2626; --hundredths:135"><dt>Only what it uses</dt><dd>1.35 s</dd></div>
+          </dl>
+        </div>
+        <figcaption>
+          <p>About 74% less time on the assignment benchmark.</p>
+        </figcaption>
+      </figure>
+
+      <section class="chapter">
+        <h2>What that does and doesn’t say</h2>
+        <div>
+          <p>It’s one benchmark. I don’t have the hardware details or the variation between runs, so I wouldn’t stretch that percentage to other programs.</p>
+        </div>
+      </section>
+
+      <nav class="onward" aria-label="More projects">
+        <p class="plain"><a href="../work.html#projects">All projects</a></p>
+        <a class="next" href="readability.html">
+          <span class="single" style="view-transition-name:readability"><img src="../assets/covers/readability.svg" width="400" height="400" alt=""></span>
+          <span><span class="plain quiet">Next</span><strong>A score too good to trust</strong></span>
+        </a>
+      </nav>
     </div>
   </main>
 
-  <footer class="colophon">
-    <ul role="list">
-      <li><a href="mailto:joellawore@gmail.com">joellawore@gmail.com</a></li>
-      <li><a rel="me" href="https://github.com/joellawore">GitHub</a></li>
-      <li><a rel="me" href="https://www.linkedin.com/in/joellawore/">LinkedIn</a></li>
-    </ul>
+  <footer class="colophon-line wrap">
+    <a href="mailto:joellawore@gmail.com">joellawore@gmail.com</a>
+    <a href="../colophon.html">How this works without JavaScript</a>
   </footer>
+
+  <svg hidden aria-hidden="true">
+    <symbol id="jl" viewBox="0 0 56 54" overflow="visible">
+      <path d="M6 5h26v1.7c-6.6.5-7.6 1.7-7.6 6.2v19c0 11-5.9 17.2-14.3 17.2-5 0-9-2.9-9-7.1 0-2.7 1.8-4.6 4.2-4.6 2.3 0 4 1.7 4 4 0 2-1.4 3-1.4 4.2 0 1 1.1 1.6 2.9 1.6 4.1 0 6-3.8 6-11.7V12.9c0-4.5-1.3-5.7-10.8-6.2Z"/>
+      <path d="M26.8 12.6h19v1.6c-6.3.7-7.8 1.4-7.8 5.6v21.7c0 3.5.9 4.5 4.3 4.5 5.4 0 8.8-2.8 11-10l1.6.2L53.3 48H21v-1.5c7.3-.6 9.5-1.7 9.5-6.4V19.8c0-4.2-.7-5-3.7-5.6Z"/>
+    </symbol>
+  </svg>
 </body>
 </html>

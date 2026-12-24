@@ -1,236 +1,290 @@
-/* The home page: an introduction, and two years drawn as stripes. */
+/* The front page: the sleeve, the record inside it, and four singles. */
 
-/* ---------- Introduction ---------- */
+/* ---------- The album ----------
 
-.hello { padding-block: 1rem 2.5rem; }
+   Two columns, two rows. The record is pinned in the right-hand column for the
+   height of both, and the sleeve sits on top of it in the first. Scrolling takes
+   the sleeve away and leaves the record behind. */
 
-.hello img {
-  inline-size: clamp(7.5rem, 11vw, 10.5rem);
-  margin-block-end: clamp(1.25rem, 2.2vw, 1.9rem);
-}
-
-/* The heading and the first paragraph read as one run of text. */
-.opening { max-inline-size: calc(17.5 * var(--lede)); text-wrap: pretty; }
-.opening > * { display: inline; }
-
-.hello h1, .lede {
-  font-size: var(--lede);
-  line-height: 1.19;
-  letter-spacing: -0.013em;
-}
-
-.hello .aside {
-  margin-block-start: 1.1em;
-  max-inline-size: 35em;
-}
-
-@media (width >= 62rem) {
-  .hello { align-self: end; padding-block: 0 0.25rem; }
-}
-
-@media (width >= 62rem) and (height < 50rem) {
-  .hello img { inline-size: 6.5rem; margin-block-end: 1rem; }
-  .hello .aside { margin-block-start: 0.8em; }
-}
-
-/* ---------- The roll ----------
-
-   One row per month: May 2025 is month 1 and May 2027 is month 25. A stripe
-   for June and July 2026 is --from: 14; --to: 16, stopping where August starts.
-   Month 0 is the sliver before the chart begins and month 26 the one after, for
-   what was already going and what carries on. Stripes still under way fade out. */
-
-.roll { container: roll / inline-size; }
-
-/* 1cqi is 1% of the roll. The labels are as large as they can be with
-   "Co-president" still on one line. */
-.grid {
+.album {
+  container-type: inline-size;
   display: grid;
-  block-size: 100%;
-  font-size: clamp(0.825rem, 2.9cqi - 0.32rem, 1.125rem);
-  grid-template-columns: max(3.6rem, 4em) repeat(6, minmax(0, 1fr));
-  grid-template-rows: 2.1rem repeat(25, minmax(0, 1fr)) 3rem;
-  column-gap: 0.3rem;
-  padding-inline-start: 0.75rem;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr);
+  grid-template-rows: minmax(calc(100svh - 5.5rem), auto) auto;
+  column-gap: 5%;
 }
 
-.terms, .parts {
-  grid-area: 1 / 1 / -1 / -1;
-  display: grid;
-  grid-template: subgrid / subgrid;
+.album > * {
+  --col: 48.88cqi;                                    /* the right-hand column */
+  --d: min(var(--col), 100svh - 9.5rem);              /* the record */
+  --s: min(35cqi, 100svh - 15rem);                    /* the sleeve */
 }
 
-.terms li {
-  grid-column: 1 / -1;
-  grid-row: calc(var(--from) + 1);
-  border-block-start: 1px solid var(--rule);
-  padding-block-start: 0.35rem;
-  font-size: max(0.825rem, 0.9em);
-  font-style: italic;
-  line-height: 1.25;
-  color: var(--soft);
+.intro { grid-area: 1 / 1; align-self: center; padding-block: 2rem 3rem; }
+
+.intro h1 {
+  font-size: clamp(4rem, 1.2rem + 7.4vw, 7rem);
+  letter-spacing: -.045em;
+  word-spacing: .05em;
+  margin: 0 0 .24em -.03em;
 }
 
-.terms span { display: block; }
+.intro p { max-inline-size: 23em; }
+.intro p + p { margin-block-start: .6em; }
+.intro .links { margin-block-start: 1.1rem; }
 
-.part {
-  grid-column: calc(var(--part) + 1);
-  grid-row: calc(var(--from) + 1) / calc(var(--to) + 1);
-  display: grid;
-  grid-template-columns: minmax(0, 1fr); /* as wide as the column, whatever the label */
-  container: part / size;
+.sleeve {
+  grid-area: 1 / 2;
+  place-self: center end;
+  z-index: 1;
+  inline-size: var(--s);
+  margin-inline-end: calc(var(--s) * .395);
 }
 
-.stripe {
-  position: relative;
-  min-block-size: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  margin-block: 1px;
-  padding: 0.5rem 0.15rem 0 0.4rem;
-  overflow: clip;
-  background: var(--cloth);
-  color: var(--on);
-  line-height: 1.22;
-  text-align: start;
+.sleeve img {
+  inline-size: 100%;
+  block-size: auto;
+  background: var(--tint);
+  box-shadow: 1px 2px 4px rgb(26 23 20 / 14%), .4rem .7rem 1.6rem rgb(26 23 20 / 12%);
 }
 
-.stripe b { font-weight: 400; }
-.stripe b, .stripe i { display: block; }
+.sleeve p { position: absolute; margin-block-start: 1rem; color: var(--quiet); }
 
-.stripe:hover b, .part:has(:popover-open) .stripe b {
-  text-decoration: underline 1px;
-  text-underline-offset: 0.2em;
+.deck { grid-area: 1 / 2 / 3 / 3; }
+
+.pin {
+  position: sticky;
+  inset-block-start: calc(50svh - var(--d) / 2 + .6rem);
+  inline-size: var(--d);
+  margin: calc((100svh - 5.5rem - var(--d)) / 2) auto 0;
 }
 
-/* Already under way in May 2025. */
-.before .stripe { margin-block-start: 0; padding-block-start: 2.6rem; }
-
-/* Still going. */
-.ongoing .stripe { background: linear-gradient(var(--cloth) 72%, transparent); }
-
-/* Founding lead until May 2026, halfway down the stripe; co-president since. */
-.handover .stripe {
-  background: linear-gradient(var(--cloth) 50%, var(--paper) 50% calc(50% + 2px), var(--forest-light) calc(50% + 2px) 76%, transparent);
+.month {
+  position: absolute;
+  inset: auto 0 calc(100% + 1.75rem);
+  text-align: center;
+  font-size: 1.375rem;
+  line-height: 1;
+  color: var(--pine);
 }
 
-.handover .then { position: absolute; top: calc(50% + 0.6rem); }
-
-/* Too short for a name and a role, or short and too narrow for the role to
-   fit on one line: keep the name. */
-@container part (height < 3.25em) or ((height < 4.5em) and (width < 5.75em)) {
-  .stripe { justify-content: center; padding-block: 0; }
-  .stripe i { display: none; }
+/* The record's own rings are the largest way to pick a part. They're circles
+   stacked from widest to narrowest, so each one shows as a ring. */
+.rings label {
+  position: absolute;
+  inset: calc((100% - (187.4% - var(--i) * 15.1%) / 2) / 2);
+  border-radius: 50%;
+  cursor: pointer;
 }
 
-/* Too narrow for words across: turn them to run down the stripe. */
-@container roll (width < 34rem) {
-  .grid { grid-template-columns: 3.7rem repeat(6, minmax(0, 1fr)); column-gap: 0.25rem; font-size: 0.875rem; }
-  .terms li { font-size: 0.8125rem; }
-  .stripe { align-items: center; padding-inline: 0; }
-  .stripe > span:not(.unseen) { writing-mode: vertical-rl; text-orientation: sideways; white-space: nowrap; }
+.rings .centre { inset: 33.3%; }
 
-  @container part (height < 4.2rem) {
-    .stripe { justify-content: center; padding-block: 0; }
-    .stripe i { display: none; }
+/* The run-out groove, where the message is scratched, leads to how it was done. */
+.rings .run-out { position: absolute; inset: 29.3%; border-radius: 50%; }
+.record:has(.run-out:hover) .etched { fill: #d8d2bf; }
+
+/* ---------- Taking it out of the sleeve ---------- */
+
+.sleeve p { display: none; }
+
+@supports (animation-timeline: scroll()) {
+  .needle, .month {
+    animation: appear linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 46svh 72svh;
   }
-}
 
-@media (width >= 62rem) {
-  /* Turned labels need taller months: 48.1rem in all while the stage is under
-     34rem wide, 38rem once it isn't. */
-  .stage.pinned.roll { min-block-size: clamp(38rem, (34rem - var(--stage)) * 999, 48.1rem); }
-}
+  @media (prefers-reduced-motion: no-preference) {
+    .lift {
+      animation: lift linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 74svh;
+    }
 
-@media (width < 62rem) {
-  .roll { padding-inline-start: var(--edge); overflow-x: auto; }
-  .grid { min-inline-size: 18rem; padding-inline-start: 0; grid-template-rows: 2.1rem repeat(25, 1.72rem) 3rem; }
-  .before .stripe { mask-image: linear-gradient(transparent, #000 2.1rem); }
-  .after .stripe { mask-image: linear-gradient(transparent, #000 2.1rem calc(100% - 3rem), transparent); }
-}
-
-/* ---------- Notes ----------
-
-   Each stripe opens its own note: the same cloth, pulled across the words. */
-
-.note {
-  position: fixed;
-  inset: auto 0 0;
-  inline-size: auto;
-  block-size: fit-content;
-  max-inline-size: none;
-  max-block-size: 82dvh;
-  margin: 0;
-  border: 0;
-  padding: 1.1rem var(--edge) 2rem;
-  overflow: auto;
-  overscroll-behavior: contain;
-  background: var(--cloth);
-  color: var(--on);
-  font-size: var(--text);
-}
-
-.note:popover-open { display: grid; gap: 1.75rem; align-content: space-between; }
-
-.note-top {
-  display: flex;
-  justify-content: space-between;
-  gap: 1.5rem;
-}
-
-.note-top button { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
-.note-top button:hover { text-decoration-thickness: 2px; }
-
-.note h3, .note .lede { font-size: clamp(1.4rem, 1rem + 1.25vw, 2.1rem); line-height: 1.25; letter-spacing: -0.01em; }
-.note h3 { margin-block-end: 0.6em; }
-.note h3 i { display: block; }
-.note .lede { max-inline-size: 24em; }
-.note .more { margin-block-start: 1.1em; }
-
-.note :focus-visible, .stripe:focus-visible { outline-color: var(--on); outline-offset: -5px; box-shadow: none; }
-.note a:focus-visible, .note button:focus-visible { outline-offset: 4px; }
-
-@media (width >= 62rem) {
-  .note {
-    inset: 0 var(--stage) 0 0;
-    block-size: auto;
-    max-block-size: none;
-    padding: var(--bar) var(--edge) 2.5rem;
+    .sleeve p {
+      display: block;
+      animation: appear linear both reverse;
+      animation-timeline: scroll(root block);
+      animation-range: 0 7svh;
+    }
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .note {
-    --shut: inset(100% 0 0 0);
-    clip-path: var(--shut);
-    transition: clip-path 0.34s cubic-bezier(0.25, 0.8, 0.25, 1), display 0.34s allow-discrete, overlay 0.34s allow-discrete;
-  }
-  .note:popover-open {
-    clip-path: inset(0);
-    @starting-style { clip-path: var(--shut); }
-  }
-  @media (width >= 62rem) {
-    .note { --shut: inset(0 0 0 100%); }
-  }
+  .slip { animation: slip 1s var(--slow) .2s backwards; }
 }
 
-/* ---------- Windows high contrast ---------- */
-
-@media (forced-colors: active) {
-  .part .stripe, .note { background: Canvas; border: 1px solid; }
-  .handover .then { top: 50%; left: 0; right: 0; padding: 0.6rem 0.15rem 0 0.4rem; border-top: 1px solid; }
+@keyframes lift {
+  from { translate: calc(var(--col) / 2 - var(--s) * .4825) 0; scale: calc(.965 * (var(--s) / var(--d))); }
 }
 
-/* ---------- Browsers from before popovers ----------
+@keyframes appear { from { opacity: 0; } }
+@keyframes slip { from { translate: calc(var(--s) * -.4) 0; } }
 
-   Every note, already open, in order. */
+/* ---------- The credits ----------
 
-@supports not selector(:popover-open) {
-  .terms, .stripe, .note-top button { display: none; }
-  .hello { align-self: start; padding-block-start: var(--drop); }
-  .roll, .part { container-type: normal; }
-  .grid, .parts, .part { display: block; min-inline-size: 0; }
-  .stage.pinned.roll { position: static; block-size: auto; min-block-size: 0; }
-  .note { position: static; max-block-size: none; margin-block-end: 0.3rem; clip-path: none; }
+   Sized against the height of the window, so that the whole list and its note fit
+   beside the record. */
+
+.credits {
+  grid-area: 2 / 1;
+  min-block-size: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: 1.5rem;
+  font-size: clamp(1.15rem, .5rem + 1.42svh, 1.375rem);
+  line-height: 1.42;
+}
+
+.credits > p { max-inline-size: 26em; margin-block-start: .6em; }
+
+.play {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-block: 1.1em 1em;
+  line-height: 1.3;
+}
+
+.parts { border-block-start: 1px solid var(--rule); }
+
+.part {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.6rem 1fr auto;
+  align-items: center;
+  min-block-size: 1.76em;
+  line-height: 1.2;
+  border-block-end: 1px solid var(--line);
+  color: var(--pine);
+  cursor: pointer;
+}
+
+.part input {
+  appearance: none;
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+/* Filled while the part is under the needle. */
+.part::before {
+  content: "";
+  inline-size: round(.78rem, 1px);     /* whole pixels, or it's drawn as an oval */
+  block-size: round(.78rem, 1px);
+  border-radius: 50%;
+  border: 1.5px solid color-mix(in srgb, var(--c) 80%, var(--ink));
+  background: color-mix(in srgb, var(--c) calc(var(--on) * 100%), transparent);
+}
+
+.part i { color: var(--quiet); }
+.part.whole { grid-template-columns: 1fr auto; }
+.part.whole::before { display: none; }
+.part.whole small { font: 500 .8125rem/1 var(--sans); color: var(--quiet); }
+
+.part span { text-decoration: underline 2px transparent; text-underline-offset: .2em; transition: text-decoration-color .15s; }
+.part:hover span { text-decoration-color: var(--line); }
+.part:has(:checked) span { text-decoration-color: var(--rust); }
+
+.notes { min-block-size: 7.2em; }
+.note { max-inline-size: 27em; margin-block-start: .85em; }
+
+/* Picking a part: which one, and where the record turns to. */
+.clock:has([value="wabtec"]:checked) { --cued: 1; --cue: 0; }
+.clock:has([value="cs105"]:checked)  { --cued: 1; --cue: 4; }
+.clock:has([value="tufts"]:checked)  { --cued: 1; --cue: 0; }
+.clock:has([value="flame"]:checked)  { --cued: 1; --cue: 4; }
+.clock:has([value="bmg"]:checked)    { --cued: 1; --cue: 4; }
+.clock:has([value="tours"]:checked)  { --cued: 1; --cue: 4; }
+.clock:has([value="music"]:checked)  { --cued: 1; --cue: 0; }
+
+.clock:has([value="wabtec"]:checked) .note:not(.wabtec),
+.clock:has([value="cs105"]:checked)  .note:not(.cs105),
+.clock:has([value="tufts"]:checked)  .note:not(.tufts),
+.clock:has([value="flame"]:checked)  .note:not(.flame),
+.clock:has([value="bmg"]:checked)    .note:not(.bmg),
+.clock:has([value="tours"]:checked)  .note:not(.tours),
+.clock:has([value="music"]:checked)  .note:not(.music),
+.clock:has([value="whole"]:checked)  .note:not(.whole) { display: none; }
+
+.clock:has([value="wabtec"]:checked, .wabtec:hover) .arc:not(.wabtec),
+.clock:has([value="cs105"]:checked, .cs105:hover)   .arc:not(.cs105),
+.clock:has([value="tufts"]:checked, .tufts:hover)   .arc:not(.tufts),
+.clock:has([value="flame"]:checked, .flame:hover)   .arc:not(.flame),
+.clock:has([value="bmg"]:checked, .bmg:hover)       .arc:not(.bmg),
+.clock:has([value="tours"]:checked, .tours:hover)   .arc:not(.tours),
+.clock:has([value="music"]:checked, .music:hover)   .arc:not(.music) { opacity: .2; }
+
+/* ---------- One column ----------
+
+   The sleeve keeps a drawing of the record in it. Further down, the top half of the
+   real one is pinned like a horizon, with the needle at noon, and the credits
+   scroll past underneath. */
+
+@media (width < 56rem) {
+  .album { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+
+  .album > *, .credits > * {
+    --d: min(100cqi, 34rem);
+    --s: min(66cqi, 24rem);
+  }
+
+  .sleeve {
+    grid-area: 1 / 1;
+    place-self: start center;
+    margin: 2.25rem calc(var(--s) * .4) 0 0;
+    position: relative;
+  }
+
+  .sleeve img { position: relative; }
+  .album .sleeve p { display: none; }
+
+  .sleeve::before {
+    content: "";
+    position: absolute;
+    inset: 1.75% -41% 1.75% auto;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: url("../assets/record.svg") center / 100%;
+    box-shadow: 0 .8rem 1.6rem -.6rem rgb(26 23 20 / 30%);
+  }
+
+  .intro { grid-area: 2 / 1; padding-block: 2rem 4.5rem; }
+  .intro h1 { font-size: clamp(3.4rem, 16.2cqi, 6rem); }
+
+  .credits { display: contents; }
+  .credits > * { grid-column: 1; font-size: 1.3125rem; line-height: 1.42; }
+  .credits > h2 { grid-row: 3; font-size: clamp(1.9rem, 1.45rem + 1.7vw, 2.625rem); line-height: 1.08; }
+  .credits > p { grid-row: 4; }
+  .credits > .play { grid-row: 5; margin-block-end: 1.75rem; }
+  .credits > .parts { grid-row: 7; border: 0; }
+  .credits > .notes { grid-row: 8; min-block-size: 11.5em; padding-block-end: 2rem; }
+
+  .album { grid-template-rows: repeat(5, auto) calc(min(50cqi, 17rem) + 4rem) auto auto; }
+
+  .deck {
+    grid-area: 6 / 1 / 9 / 2;
+    align-self: start;
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1;
+    block-size: calc(var(--d) / 2 + 4rem);
+    margin-inline: calc(-1 * var(--gutter));
+    overflow: clip;
+    background: var(--paper);
+    border-block-end: 1px solid var(--rule);
+  }
+
+  .pin { position: relative; inset: auto; margin: 4rem auto 0; }
+  .month { inset-block-end: calc(100% + 1.7rem); }
+
+  .part { min-block-size: 2.75rem; }
+  .lift, .slip, .needle, .month { animation: none; }
+}
+
+@media print {
+  .deck, .play, .parts, .sleeve::before { display: none !important; }
+  .album, .credits, .notes { min-block-size: 0 !important; }
 }

@@ -3,87 +3,134 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
   <meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
-  <title>Readability classification, Joel Lawore</title>
-  <meta name="description" content="A readability classifier scored about 0.82 until Joel Lawore found the same books on both sides of the split. The correction is the finding.">
-  <meta name="theme-color" content="#d9e4ee" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#231712" media="(prefers-color-scheme: dark)">
+  <title>A score too good to trust, Joel Lawore</title>
+  <meta name="description" content="A readability classifier that scored 0.82, and the leak between its training and test books that made the score mean less than it looked.">
+  <meta name="theme-color" content="#faf8f0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#142320" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-  <link rel="preload" href="../assets/fonts/castoro.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../assets/fonts/castoro-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/base.css">
-  <link rel="stylesheet" href="../css/work.css">
+  <link rel="stylesheet" href="../css/sleeves.css">
+  <link rel="stylesheet" href="../css/project.css">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="A score too good to trust, Joel Lawore">
+  <meta property="og:description" content="A readability classifier that scored 0.82, and the leak between its training and test books that made the score mean less than it looked.">
+  <meta property="og:url" content="https://www.joellawore.com/projects/readability.html">
+  <meta property="og:image" content="https://www.joellawore.com/assets/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Joel Lawore’s portrait on a record sleeve, with the record sliding out.">
+  <meta name="twitter:card" content="summary_large_image">
 </head>
-<body>
+<body id="top">
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="masthead">
-    <a class="name" href="../">Joel Lawore</a>
+  <header class="masthead wrap">
+    <a class="home-link" href="../">
+      <svg viewBox="0 5 53.5 44" width="53" height="44" aria-hidden="true"><use href="#jl"/></svg>
+      <span class="name-travels">Joel Lawore</span>
+    </a>
     <nav aria-label="Site">
       <ul role="list">
-        <li><a href="../work.html">Work</a></li>
+        <li><a href="../work.html" aria-current="true">Work</a></li>
+        <li><a href="../about.html">About</a></li>
         <li><a href="../assets/joel-lawore-resume.pdf">Résumé</a></li>
       </ul>
     </nav>
   </header>
 
   <main id="main">
-    <header class="words page head">
-      <h1>Readability classification</h1>
-      <p class="standfirst">My first score was about 0.82, which looked good. Then I found that the model had been tested on books it had already seen.</p>
-      <p class="facts">Machine learning course project. Python and scikit-learn.</p>
+    <header class="study-head wrap">
+      <div>
+        <p class="plain quiet">Tufts, machine learning</p>
+        <h1>A score too good to trust</h1>
+        <p class="lede">I was trying to predict how hard a passage is to read. My first score was about 0.82, which looked good. Then I found that the model had been tested on books it had already seen.</p>
+        <p class="facts plain quiet">Course project. Python and scikit-learn.</p>
+      </div>
+      <span class="single" style="view-transition-name:readability"><img src="../assets/covers/readability.svg" width="400" height="400" alt="Rows of the letters A to E, scattered, with a line under the first row."></span>
     </header>
 
-    <figure class="stage pinned figure">
-      <fieldset class="switch">
-        <legend class="unseen">Show how passages are split</legend>
-        <label><input type="radio" name="folds" value="first" checked>Ordinary folds</label>
-        <label><input type="radio" name="folds" value="second">Grouped by book</label>
-      </fieldset>
-      <div class="folds" aria-hidden="true" style="view-transition-name:readability">
-        <span>Held out</span><span>Training</span>
-        <div class="passages">
-          <span class="book burgundy" style="--book:0"><b style="--x:0;--y:0">A</b><b style="--x:3;--y:1">A</b><b style="--x:1;--y:2">A</b><b style="--x:4;--y:2">A</b><b style="--x:3;--y:3">A</b><b style="--x:2;--y:4">A</b></span>
-          <span class="book navy" style="--book:1"><b style="--x:1;--y:0">B</b><b style="--x:4;--y:1">B</b><b style="--x:0;--y:2">B</b><b style="--x:2;--y:3">B</b><b style="--x:5;--y:3">B</b><b style="--x:3;--y:4">B</b></span>
-          <span class="book olive" style="--book:2"><b style="--x:2;--y:0">C</b><b style="--x:0;--y:1">C</b><b style="--x:5;--y:1">C</b><b style="--x:5;--y:2">C</b><b style="--x:1;--y:3">C</b><b style="--x:4;--y:4">C</b></span>
-          <span class="book cream" style="--book:3"><b style="--x:3;--y:0">D</b><b style="--x:5;--y:0">D</b><b style="--x:1;--y:1">D</b><b style="--x:2;--y:2">D</b><b style="--x:4;--y:3">D</b><b style="--x:0;--y:4">D</b></span>
-          <span class="book forest" style="--book:4"><b style="--x:4;--y:0">E</b><b style="--x:2;--y:1">E</b><b style="--x:3;--y:2">E</b><b style="--x:0;--y:3">E</b><b style="--x:1;--y:4">E</b><b style="--x:5;--y:4">E</b></span>
+    <div class="wrap">
+      <figure class="plate folds">
+        <div class="controls">
+          <h2>Has it seen the book?</h2>
+          <fieldset class="switch">
+            <legend class="unseen">How the passages are split</legend>
+            <label><input type="radio" name="split" value="first" checked>Ordinary folds</label>
+            <label><input type="radio" name="split" value="second">Grouped by book</label>
+          </fieldset>
         </div>
-      </div>
-      <figcaption>
-        <p>Thirty passages from five made-up books.</p>
-        <div role="status">
-          <p class="first-only">Each row is a fold, and each letter is a book. Every book in the held-out fold is also in training.</p>
-          <p class="second-only">The same passages, grouped. The held-out fold is one whole book, and none of it is in training.</p>
+
+        <div class="drawing" aria-hidden="true">
+          <p class="held">Held out for testing</p>
+          <p class="train">Used for training</p>
+          <div class="passages">
+            <span class="book" style="--book:0; --ink-a:#a8461f; --ink-b:#e08a63"><b style="--x:0;--y:0">A</b><b style="--x:3;--y:1">A</b><b style="--x:1;--y:2">A</b><b style="--x:4;--y:2">A</b><b style="--x:3;--y:3">A</b><b style="--x:2;--y:4">A</b></span>
+            <span class="book" style="--book:1; --ink-a:#3c5a72; --ink-b:#8fb0c6"><b style="--x:1;--y:0">B</b><b style="--x:4;--y:1">B</b><b style="--x:0;--y:2">B</b><b style="--x:2;--y:3">B</b><b style="--x:5;--y:3">B</b><b style="--x:3;--y:4">B</b></span>
+            <span class="book" style="--book:2; --ink-a:#96691a; --ink-b:#d9a955"><b style="--x:2;--y:0">C</b><b style="--x:0;--y:1">C</b><b style="--x:5;--y:1">C</b><b style="--x:5;--y:2">C</b><b style="--x:1;--y:3">C</b><b style="--x:4;--y:4">C</b></span>
+            <span class="book" style="--book:3; --ink-a:#3f7059; --ink-b:#7fb79c"><b style="--x:3;--y:0">D</b><b style="--x:5;--y:0">D</b><b style="--x:1;--y:1">D</b><b style="--x:2;--y:2">D</b><b style="--x:4;--y:3">D</b><b style="--x:0;--y:4">D</b></span>
+            <span class="book" style="--book:4; --ink-a:#75503f; --ink-b:#c6a292"><b style="--x:4;--y:0">E</b><b style="--x:2;--y:1">E</b><b style="--x:3;--y:2">E</b><b style="--x:0;--y:3">E</b><b style="--x:1;--y:4">E</b><b style="--x:5;--y:4">E</b></span>
+          </div>
         </div>
-      </figcaption>
-    </figure>
 
-    <div class="words page body">
-      <h2>The model</h2>
-      <p>A logistic regression with two kinds of input: <button class="gloss" type="button" popovertarget="g-tfidf">TF-IDF</button><span class="gloss-note" id="g-tfidf" popover>A weight that is high when something is frequent in one text and rare in the others. Here the somethings are short runs of characters.</span> weights for sequences of characters, and 28 numerical measures of readability and style.</p>
+        <figcaption aria-live="polite">
+          <p class="tally"><span class="first">6 of 6</span><span class="second">0 of 6</span></p>
+          <p>test passages come from a book that’s also in training.</p>
+          <small>Thirty passages from five made-up books. Each letter is a book.</small>
+        </figcaption>
+      </figure>
 
-      <h2>The problem</h2>
-      <p>I was using cross-validation: split the data into folds, hold one out, train on the rest, test on the one you held out, and repeat. But one book could supply several passages, and ordinary folds scattered them. With part of a book in training and part in the test, a model can do well by recognizing the book instead of judging how readable it is.</p>
-      <p>The 0.82, an <button class="gloss" type="button" popovertarget="g-auroc">AUROC</button><span class="gloss-note" id="g-auroc" popover>A score for how well a model ranks one class above another. 0.5 is no better than chance, and 1.0 is a perfect ranking.</span>, came from those folds.</p>
+      <section class="chapter">
+        <h2>The model</h2>
+        <div>
+          <p>A logistic regression with two kinds of input: <button class="gloss" type="button" popovertarget="g-tfidf">TF-IDF</button><span class="gloss-note" id="g-tfidf" popover>A weight that is high when something is frequent in one text and rare in the others. Here the somethings are short runs of characters.</span> weights for sequences of characters, and 28 numerical measures of readability and style. On the first split its <button class="gloss" type="button" popovertarget="g-auroc">AUROC</button><span class="gloss-note" id="g-auroc" popover>A score for how well a model ranks one class above another. 0.5 is no better than chance, and 1.0 is a perfect ranking.</span> was about 0.82.</p>
+        </div>
+      </section>
 
-      <h2>The correction</h2>
-      <p>I grouped the folds by author and title, so each book sits entirely on one side of the split. Scores came out lower and varied more from fold to fold.</p>
+      <section class="chapter">
+        <h2>Where the leak was</h2>
+        <div>
+          <p>I was using cross-validation: split the passages into folds, hold one out, train on the rest, test on the one you held out, and repeat. But one book could supply several passages, and ordinary folds scattered them.</p>
+          <p>A model could recognize an author’s vocabulary, or a name that keeps turning up in a story, and get credit for predicting readability.</p>
+        </div>
+      </section>
 
-      <h2>What to take from it</h2>
-      <p>The correction is the finding. I haven’t reported an overall score for the grouped folds, so I won’t quote one here, and the 0.82 doesn’t tell you how the model would do on a book it hasn’t seen.</p>
+      <section class="chapter">
+        <h2>The correction</h2>
+        <div>
+          <p>I grouped the folds by author and title, so each book sits entirely on one side of the split. Scores came out lower and varied more from fold to fold.</p>
+        </div>
+      </section>
 
-      <p class="onward">Next: <a href="universal-machine.html">Universal Machine</a>. Or see <a href="../work.html#projects">all the projects</a>.</p>
+      <section class="chapter">
+        <h2>What to take from it</h2>
+        <div>
+          <p>I wanted to know how the classifier would do on a book it hasn’t seen, so the book was the right thing to hold out.</p>
+          <p>I haven’t reported an overall score for the grouped folds, so I won’t quote one here. The 0.82 describes the original, leaky split and nothing else.</p>
+        </div>
+      </section>
+
+      <nav class="onward" aria-label="More projects">
+        <p class="plain"><a href="../work.html#projects">All projects</a></p>
+        <a class="next" href="sis-modern.html">
+          <span class="single" style="--stamp:#e9dfc8; view-transition-name:sis-modern"><img src="../assets/covers/sis-modern.svg" width="400" height="400" alt=""></span>
+          <span><span class="plain quiet">Next</span><strong>Tufts SIS Modern</strong></span>
+        </a>
+      </nav>
     </div>
   </main>
 
-  <footer class="colophon">
-    <ul role="list">
-      <li><a href="mailto:joellawore@gmail.com">joellawore@gmail.com</a></li>
-      <li><a rel="me" href="https://github.com/joellawore">GitHub</a></li>
-      <li><a rel="me" href="https://www.linkedin.com/in/joellawore/">LinkedIn</a></li>
-    </ul>
+  <footer class="colophon-line wrap">
+    <a href="mailto:joellawore@gmail.com">joellawore@gmail.com</a>
+    <a href="../colophon.html">How this works without JavaScript</a>
   </footer>
+
+  <svg hidden aria-hidden="true">
+    <symbol id="jl" viewBox="0 0 56 54" overflow="visible">
+      <path d="M6 5h26v1.7c-6.6.5-7.6 1.7-7.6 6.2v19c0 11-5.9 17.2-14.3 17.2-5 0-9-2.9-9-7.1 0-2.7 1.8-4.6 4.2-4.6 2.3 0 4 1.7 4 4 0 2-1.4 3-1.4 4.2 0 1 1.1 1.6 2.9 1.6 4.1 0 6-3.8 6-11.7V12.9c0-4.5-1.3-5.7-10.8-6.2Z"/>
+      <path d="M26.8 12.6h19v1.6c-6.3.7-7.8 1.4-7.8 5.6v21.7c0 3.5.9 4.5 4.3 4.5 5.4 0 8.8-2.8 11-10l1.6.2L53.3 48H21v-1.5c7.3-.6 9.5-1.7 9.5-6.4V19.8c0-4.2-.7-5-3.7-5.6Z"/>
+    </symbol>
+  </svg>
 </body>
 </html>

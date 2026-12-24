@@ -1,0 +1,24 @@
+/* A page that isn't there. */
+
+.lost {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(36%, 24rem);
+  gap: 3rem 6%;
+  align-items: center;
+  padding-block: clamp(3rem, 8vw, 7rem);
+}
+
+.lost h1 { max-inline-size: 8em; margin-block-end: .4em; }
+.lost .lede { max-inline-size: 24em; }
+.lost .links { margin-block-start: 1rem; }
+.lost img { inline-size: 100%; block-size: auto; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .lost img { animation: locked 14s linear infinite; }
+  @keyframes locked { to { rotate: 1turn; } }
+}
+
+@media (width < 56rem) {
+  .lost { grid-template-columns: minmax(0, 1fr); }
+  .lost img { inline-size: min(70%, 18rem); grid-row: 1; }
+}

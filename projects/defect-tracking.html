@@ -3,110 +3,153 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
   <meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
-  <title>Defect tracking, Joel Lawore</title>
-  <meta name="description" content="How a daily Python script kept GitLab in agreement with ClearQuest, and what Joel Lawore would settle sooner next time.">
-  <meta name="theme-color" content="#d9e4ee" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#231712" media="(prefers-color-scheme: dark)">
+  <title>Keeping two defect trackers in sync, Joel Lawore</title>
+  <meta name="description" content="A daily Python script that made GitLab agree with ClearQuest before Wabtec’s morning defect review, and the question it left open.">
+  <meta name="theme-color" content="#faf8f0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#142320" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-  <link rel="preload" href="../assets/fonts/castoro.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../assets/fonts/castoro-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/base.css">
-  <link rel="stylesheet" href="../css/work.css">
+  <link rel="stylesheet" href="../css/sleeves.css">
+  <link rel="stylesheet" href="../css/project.css">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Keeping two defect trackers in sync, Joel Lawore">
+  <meta property="og:description" content="A daily Python script that made GitLab agree with ClearQuest before Wabtec’s morning defect review, and the question it left open.">
+  <meta property="og:url" content="https://www.joellawore.com/projects/defect-tracking.html">
+  <meta property="og:image" content="https://www.joellawore.com/assets/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Joel Lawore’s portrait on a record sleeve, with the record sliding out.">
+  <meta name="twitter:card" content="summary_large_image">
 </head>
-<body>
+<body id="top">
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="masthead">
-    <a class="name" href="../">Joel Lawore</a>
+  <header class="masthead wrap">
+    <a class="home-link" href="../">
+      <svg viewBox="0 5 53.5 44" width="53" height="44" aria-hidden="true"><use href="#jl"/></svg>
+      <span class="name-travels">Joel Lawore</span>
+    </a>
     <nav aria-label="Site">
       <ul role="list">
-        <li><a href="../work.html">Work</a></li>
+        <li><a href="../work.html" aria-current="true">Work</a></li>
+        <li><a href="../about.html">About</a></li>
         <li><a href="../assets/joel-lawore-resume.pdf">Résumé</a></li>
       </ul>
     </nav>
   </header>
 
   <main id="main">
-    <header class="words page head">
-      <h1>Defect tracking</h1>
-      <p class="standfirst">Two trackers held the same defects. Every morning, a Python script made the second agree with the first.</p>
-      <p class="facts">Wabtec, summer 2025. Python, with the ClearQuest and GitLab APIs.</p>
+    <header class="study-head wrap">
+      <div>
+        <p class="plain quiet">Wabtec, summer 2025</p>
+        <h1>Keeping two defect trackers in sync</h1>
+        <p class="lede">At Wabtec, a defect could change hands in ClearQuest while GitLab still showed the old owner. I wrote a Python script that settled the difference every day, before the morning review.</p>
+        <p class="facts plain quiet">Engineering intern. Python, with the ClearQuest and GitLab APIs.</p>
+      </div>
+      <span class="single" style="--stamp:#8fb0bf; view-transition-name:defect-tracking"><img src="../assets/covers/defect-tracking.svg" width="400" height="400" alt="Five stripes, each split down the middle. In two of them the halves are different colors."></span>
     </header>
 
-    <figure class="stage pinned figure">
-      <fieldset class="switch">
-        <legend class="unseen">Show both trackers</legend>
-        <label><input type="radio" name="run" value="first" checked>Before the run</label>
-        <label><input type="radio" name="run" value="second">After the run</label>
-      </fieldset>
-      <table class="sync" style="view-transition-name:defect-tracking">
-        <caption class="unseen">Five example defects as each tracker has them</caption>
-        <thead>
-          <tr><th scope="col">Defect</th><th scope="col">ClearQuest</th><th scope="col">GitLab</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th scope="row">1041</th>
-            <td><span class="cell forest">Resolved <i>Engineer A</i></span></td>
-            <td><span class="cell apart first-only sky">Open <i>Engineer A</i></span><span class="cell second-only forest">Resolved <i>Engineer A</i></span></td>
-          </tr>
-          <tr>
-            <th scope="row">1042</th>
-            <td><span class="cell olive">In progress <i>Engineer B</i></span></td>
-            <td><span class="cell apart first-only sky">Open <i>Unassigned</i></span><span class="cell second-only olive">In progress <i>Engineer B</i></span></td>
-          </tr>
-          <tr>
-            <th scope="row">1043</th>
-            <td><span class="cell sky">Open <i>Engineer C</i></span></td>
-            <td><span class="cell apart first-only sky">Open <i>Engineer A</i></span><span class="cell second-only sky">Open <i>Engineer C</i></span></td>
-          </tr>
-          <tr>
-            <th scope="row">1044</th>
-            <td><span class="cell forest">Resolved <i>Engineer B</i></span></td>
-            <td><span class="cell apart first-only olive">In progress <i>Engineer B</i></span><span class="cell second-only forest">Resolved <i>Engineer B</i></span></td>
-          </tr>
-          <tr class="left-alone">
-            <th scope="row">2210</th>
-            <td><span class="cell forest">Resolved <i>Engineer D</i></span></td>
-            <td><span class="cell apart sky">Open <i>Engineer D</i></span></td>
-          </tr>
-        </tbody>
-      </table>
-      <figcaption>
-        <p>Records made up for this page.</p>
-        <div role="status">
-          <p class="first-only">The two trackers disagree about every one of these.</p>
-          <p class="second-only">GitLab now has ClearQuest’s status and owner. Defect 2210 belongs to another project, so the run left it alone.</p>
+    <div class="wrap">
+      <figure class="plate sync">
+        <div class="controls">
+          <h2>Do they agree?</h2>
+          <fieldset class="switch">
+            <legend class="unseen">Show both trackers</legend>
+            <label><input type="radio" name="run" value="first" checked>Before the run</label>
+            <label><input type="radio" name="run" value="second">After the run</label>
+          </fieldset>
+          <fieldset class="switch rule second">
+            <legend class="plain">When ClearQuest has no owner</legend>
+            <label><input type="radio" name="owner" value="keep" checked>Leave GitLab’s</label>
+            <label><input type="radio" name="owner" value="clear">Clear it</label>
+          </fieldset>
         </div>
-      </figcaption>
-    </figure>
 
-    <div class="words page body">
-      <h2>Two copies of one fact</h2>
-      <p>The team tracked defects in both ClearQuest and GitLab, so a change of status or owner had to be entered twice. Enter anything twice and sooner or later the two copies disagree.</p>
+        <div class="drawing">
+          <table class="records">
+            <caption class="unseen">Five made-up defects as each tracker has them</caption>
+            <thead><tr><th scope="col">Defect</th><th scope="col">ClearQuest</th><th scope="col">GitLab</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">1041</th>
+                <td><span class="resolved">Resolved <i>Engineer A</i></span></td>
+                <td><span class="first open">Open <i>Engineer A</i></span><span class="second resolved">Resolved <i>Engineer A</i></span></td></tr>
+              <tr><th scope="row">1042</th>
+                <td><span class="progress">In progress <i>Engineer B</i></span></td>
+                <td><span class="first open">Open <i>Nobody</i></span><span class="second progress">In progress <i>Engineer B</i></span></td></tr>
+              <tr><th scope="row">1043</th>
+                <td><span class="resolved">Resolved <i>Engineer C</i></span></td>
+                <td><span class="first progress">In progress <i>Engineer A</i></span><span class="second resolved">Resolved <i>Engineer C</i></span></td></tr>
+              <tr class="unowned"><th scope="row">1044</th>
+                <td><span class="progress">In progress <i>Nobody</i></span></td>
+                <td><span class="first open">Open <i>Engineer B</i></span><span class="second progress">In progress <i class="kept">Engineer B</i><i class="cleared">Nobody</i></span></td></tr>
+              <tr class="elsewhere"><th scope="row">2210</th>
+                <td><span>Resolved <i>Engineer D</i></span></td>
+                <td><span>Open <i>Engineer D</i></span></td></tr>
+            </tbody>
+          </table>
+        </div>
 
-      <h2>The sync</h2>
-      <p>The script read both APIs and matched records by the defect ID they shared. ClearQuest was the <button class="gloss" type="button" popovertarget="g-truth">source of truth</button><span class="gloss-note" id="g-truth" popover>When two systems disagree, this is the one everyone agrees to believe.</span>: where GitLab had a different status or assignee, it was updated to match. Each run was scoped to a project or milestone so the updates stayed relevant.</p>
-      <p>It ran once a day, ahead of the morning review. That matched the rhythm the team already had.</p>
+        <figcaption aria-live="polite">
+          <div class="says">
+            <p class="first">The two trackers disagree about every one of these.</p>
+            <p class="second"><span class="kept">GitLab matches now, except where ClearQuest had no owner to copy. Defect 2210 belongs to another project, so the run left it alone.</span><span class="cleared">Now the trackers agree that nobody owns 1044, just before the meeting where someone will ask who does.</span></p>
+          </div>
+          <small>The records are made up for this page.</small>
+        </figcaption>
+      </figure>
 
-      <h2>How it landed</h2>
-      <p>I presented it to senior leaders across the application teams and handed it to a <span class="keep">full-time</span> engineer. The feedback I had from my manager was qualitative, so I don’t have a number for time saved.</p>
+      <section class="chapter">
+        <h2>Which record wins?</h2>
+        <div>
+          <p>The team kept defects in both systems, so a change of status or owner had to be entered twice. Enter anything twice and sooner or later the two copies disagree.</p>
+          <p>ClearQuest was the <button class="gloss" type="button" popovertarget="g-truth">source of truth</button><span class="gloss-note" id="g-truth" popover>When two systems disagree, this is the one everyone agrees to believe.</span>. A defect had the same ID in both places, so the script could find each pair through the two APIs and bring GitLab’s status and assignee into line. The updates only ever went one way.</p>
+        </div>
+      </section>
 
-      <h2>What I’d do sooner</h2>
-      <p>Agree with the people using it on what should happen when a field is missing or doesn’t match, then test and document those rules.</p>
+      <section class="chapter">
+        <h2>Why once a day?</h2>
+        <div>
+          <p>The team needed accurate issues for one meeting, in the morning. A daily run met that, and limiting each run to a project or milestone kept it to the defects under review.</p>
+        </div>
+      </section>
 
-      <p class="onward">Next: <a href="uscheme.html">µScheme closures</a>. Or see <a href="../work.html#projects">all the projects</a>.</p>
+      <section class="chapter">
+        <h2>How it landed</h2>
+        <div>
+          <p>I presented it to senior leaders across the application teams and handed it to a <span class="keep">full-time</span> engineer. My manager’s feedback was qualitative, so I can’t put a number on the time it saved.</p>
+        </div>
+      </section>
+
+      <section class="chapter">
+        <h2>What I’d settle sooner</h2>
+        <div>
+          <p>Matching IDs is the easy part. If the owner is missing in ClearQuest, should the script clear the owner in GitLab, or leave the one that’s there? You can try both in the table above, and neither is obviously right.</p>
+          <p>I’d put questions like that to the people who use both trackers, then turn each answer into a test and a short note for the next maintainer.</p>
+        </div>
+      </section>
+
+      <nav class="onward" aria-label="More projects">
+        <p class="plain"><a href="../work.html#projects">All projects</a></p>
+        <a class="next" href="uscheme.html">
+          <span class="single" style="--stamp:#e9dfc8; view-transition-name:uscheme"><img src="../assets/covers/uscheme.svg" width="400" height="400" alt=""></span>
+          <span><span class="plain quiet">Next</span><strong>Leaner closures in µScheme</strong></span>
+        </a>
+      </nav>
     </div>
   </main>
 
-  <footer class="colophon">
-    <ul role="list">
-      <li><a href="mailto:joellawore@gmail.com">joellawore@gmail.com</a></li>
-      <li><a rel="me" href="https://github.com/joellawore">GitHub</a></li>
-      <li><a rel="me" href="https://www.linkedin.com/in/joellawore/">LinkedIn</a></li>
-    </ul>
+  <footer class="colophon-line wrap">
+    <a href="mailto:joellawore@gmail.com">joellawore@gmail.com</a>
+    <a href="../colophon.html">How this works without JavaScript</a>
   </footer>
+
+  <svg hidden aria-hidden="true">
+    <symbol id="jl" viewBox="0 0 56 54" overflow="visible">
+      <path d="M6 5h26v1.7c-6.6.5-7.6 1.7-7.6 6.2v19c0 11-5.9 17.2-14.3 17.2-5 0-9-2.9-9-7.1 0-2.7 1.8-4.6 4.2-4.6 2.3 0 4 1.7 4 4 0 2-1.4 3-1.4 4.2 0 1 1.1 1.6 2.9 1.6 4.1 0 6-3.8 6-11.7V12.9c0-4.5-1.3-5.7-10.8-6.2Z"/>
+      <path d="M26.8 12.6h19v1.6c-6.3.7-7.8 1.4-7.8 5.6v21.7c0 3.5.9 4.5 4.3 4.5 5.4 0 8.8-2.8 11-10l1.6.2L53.3 48H21v-1.5c7.3-.6 9.5-1.7 9.5-6.4V19.8c0-4.2-.7-5-3.7-5.6Z"/>
+    </symbol>
+  </svg>
 </body>
 </html>

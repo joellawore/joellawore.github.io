@@ -1,0 +1,20 @@
+/* The page that explains the others. */
+
+.opening h1 { grid-column: 1 / -1; margin-block-end: .45em; }
+.opening > div { grid-column: 2; }
+@media (width < 56rem) { .opening > div { grid-column: 1; } .opening h1 { margin: 0; } }
+
+.listing {
+  margin-block: 1.1rem;
+  padding: 1.15rem 1.35rem 1.25rem;
+  background: var(--tint);
+  color: var(--pine);
+  font-size: .875rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  tab-size: 2;
+}
+
+.listing code { font-size: 1em; }
+@media (width < 56rem) { .listing { padding-inline: 1rem; font-size: .8125rem; } }
+.listing + p { margin-block-start: 0; }

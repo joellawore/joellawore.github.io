@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-100 -100 200 200">
+  <!-- The record from the front page, drawn once and holding still, with today at the top.
+       The numbers are the ones in css/record.css. -->
+  <circle r="100" fill="#171816"/>
+  <g transform="rotate(206.1) scale(1 -1)" fill="none" stroke-width="7.1">
+    <circle r="90.20" stroke="#b8522f" stroke-dasharray="3.94 24" stroke-dashoffset="-0.03" pathLength="24"/>
+    <circle r="90.20" stroke="#b8522f" stroke-dasharray="1.94 24" stroke-dashoffset="-13.03" pathLength="24"/>
+    <circle r="82.65" stroke="#d39a3f" stroke-dasharray="4.94 24" stroke-dashoffset="-4.03" pathLength="24"/>
+    <circle r="75.10" stroke="#75503f" stroke-dasharray="19.68 24" stroke-dashoffset="-0.03" pathLength="24"/>
+    <circle r="67.55" stroke="#4f7f68" stroke-dasharray="15.68 24" stroke-dashoffset="-4.03" pathLength="24"/>
+    <circle r="60.00" stroke="#3c5a72" stroke-dasharray="8.94 24" stroke-dashoffset="-4.03" pathLength="24"/>
+    <circle r="52.45" stroke="#8fb0bf" stroke-dasharray="15.68 24" stroke-dashoffset="-4.03" pathLength="24"/>
+    <circle r="44.90" stroke="#e9dfc8" stroke-dasharray="19.68 24" stroke-dashoffset="-0.03" pathLength="24"/>
+  </g>
+  <g fill="none" stroke="#000" stroke-opacity=".34" stroke-width=".42">
+    <circle r="42.5"/>
+    <circle r="44.0"/>
+    <circle r="45.5"/>
+    <circle r="47.0"/>
+    <circle r="48.5"/>
+    <circle r="50.0"/>
+    <circle r="51.5"/>
+    <circle r="53.0"/>
+    <circle r="54.5"/>
+    <circle r="56.0"/>
+    <circle r="57.5"/>
+    <circle r="59.0"/>
+    <circle r="60.5"/>
+    <circle r="62.0"/>
+    <circle r="63.5"/>
+    <circle r="65.0"/>
+    <circle r="66.5"/>
+    <circle r="68.0"/>
+    <circle r="69.5"/>
+    <circle r="71.0"/>
+    <circle r="72.5"/>
+    <circle r="74.0"/>
+    <circle r="75.5"/>
+    <circle r="77.0"/>
+    <circle r="78.5"/>
+    <circle r="80.0"/>
+    <circle r="81.5"/>
+    <circle r="83.0"/>
+    <circle r="84.5"/>
+    <circle r="86.0"/>
+    <circle r="87.5"/>
+    <circle r="89.0"/>
+    <circle r="90.5"/>
+    <circle r="92.0"/>
+    <circle r="93.5"/>
+    <circle r="95.0"/>
+    <circle r="96.5"/>
+  </g>
+  <circle r="98.6" fill="none" stroke="#3b3a36" stroke-width=".9"/>
+  <circle r="33.4" fill="#ad5030"/>
+  <circle r="28.4" fill="none" stroke="#ecb988" stroke-width=".7"/>
+  <circle r="1.6" fill="#faf8f0"/>
+</svg>

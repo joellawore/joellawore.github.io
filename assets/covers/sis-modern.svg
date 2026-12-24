@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- One page, styled twice. -->
+  <rect width="400" height="400" fill="#3c5a72"/>
+  <g stroke="#e9dfc8" stroke-width="3.4"><path d="M0 8h176"/><path d="M0 19h176"/><path d="M0 30h92"/><path d="M0 41h176"/><path d="M0 52h140"/><path d="M0 63h176"/><path d="M0 74h176"/><path d="M0 85h60"/><path d="M0 96h176"/><path d="M0 107h176"/><path d="M0 118h92"/><path d="M0 129h176"/><path d="M0 140h140"/><path d="M0 151h176"/><path d="M0 162h176"/><path d="M0 173h60"/><path d="M0 184h176"/><path d="M0 195h176"/><path d="M0 206h92"/><path d="M0 217h176"/><path d="M0 228h140"/><path d="M0 239h176"/><path d="M0 250h176"/><path d="M0 261h60"/><path d="M0 272h176"/><path d="M0 283h176"/><path d="M0 294h92"/><path d="M0 305h176"/><path d="M0 316h140"/><path d="M0 327h176"/><path d="M0 338h176"/><path d="M0 349h60"/><path d="M0 360h176"/><path d="M0 371h176"/><path d="M0 382h92"/><path d="M0 393h176"/></g>
+  <rect x="200" width="200" height="400" fill="#e9dfc8"/>
+  <g fill="#3c5a72"><rect x="224" y="48" width="136" height="15"/><rect x="224" y="112" width="92" height="15"/><rect x="224" y="176" width="136" height="15"/><rect x="224" y="240" width="112" height="15"/><rect x="224" y="304" width="136" height="15"/></g>
+</svg>

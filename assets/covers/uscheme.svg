@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- The solid square has 26 percent of the outer square's area, as 1.35 seconds is 26 percent of 5.14. -->
+  <rect width="400" height="400" fill="#b8522f"/>
+  <g fill="none" stroke="#e9dfc8" stroke-width="2"><rect x="48.0" y="48.0" width="304.0" height="304.0"/><rect x="72.7" y="72.7" width="279.3" height="279.3"/><rect x="97.4" y="97.4" width="254.6" height="254.6"/><rect x="122.1" y="122.1" width="229.9" height="229.9"/><rect x="146.8" y="146.8" width="205.2" height="205.2"/><rect x="171.5" y="171.5" width="180.5" height="180.5"/></g>
+  <rect x="196.2" y="196.2" width="155.8" height="155.8" fill="#e9dfc8"/>
+</svg>

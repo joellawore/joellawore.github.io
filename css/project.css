@@ -1,0 +1,535 @@
+/* The project pages: a title beside its sleeve, one figure you can work, and the
+   story in chapters. The figures are at the bottom, one block each. */
+
+/* ---------- On to the next one ---------- */
+
+.onward {
+  display: grid;
+  grid-template-columns: 30% minmax(0, 1fr);
+  column-gap: 4%;
+  align-items: center;
+  padding-block-start: 1.75rem;
+  border-block-start: 1px solid var(--rule);
+}
+
+.onward .next { display: flex; align-items: center; gap: 1.5rem; text-decoration: none; }
+.onward .single { flex: none; inline-size: 6.5rem; }
+.onward strong { display: block; font-weight: 400; font-size: var(--title); line-height: 1.2; letter-spacing: -.014em; }
+.onward .next:hover strong { text-decoration: underline 1px var(--rust); text-underline-offset: .2em; }
+
+/* ---------- The plate ----------
+
+   Every figure sits on one: what you can change on the left, what changes on the
+   right. The controls are ordinary form fields, and the drawing looks at which of
+   them is checked. Nothing else keeps track. */
+
+.plate {
+  display: grid;
+  grid-template-columns: 30% minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  column-gap: 4%;
+  margin-inline: calc(-1 * clamp(0rem, 2.6vw, 2.5rem));
+  padding: clamp(1.4rem, 2.6vw, 2.5rem);
+  background: var(--tint);
+}
+
+.plate + .chapter { border-block-start: 0; }
+.chapter + .plate { margin-block-start: .5rem; }
+
+.controls { display: grid; gap: 1.1rem; align-content: start; }
+.controls h2 { font-size: 1.5rem; line-height: 1.2; letter-spacing: -.012em; }
+
+.drawing { grid-area: 1 / 2 / 3 / 3; min-inline-size: 0; }
+.plate figcaption { margin-block-start: 1.4rem; font-size: 1.1875rem; line-height: 1.42; align-self: end; }
+.plate figcaption small { display: block; margin-block-start: .7em; font: 500 .8125rem/1.5 var(--sans); color: var(--quiet); }
+
+/* One of two (or more). The chosen one carries the needle's color. */
+.switch { display: flex; font: 500 1rem/1.3 var(--sans); }
+.switch legend { float: inline-start; }
+
+.switch label {
+  position: relative;
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  min-block-size: 2.9rem;
+  padding-inline-end: .9rem;
+  color: var(--quiet);
+  border-block-end: 2px solid var(--line);
+  cursor: pointer;
+}
+
+.switch label:hover { color: var(--pine); border-color: var(--rule); }
+.switch label:has(:checked) { color: var(--pine); border-color: var(--rust); }
+.switch input { appearance: none; position: absolute; inset: 0; margin: 0; cursor: pointer; }
+
+/* On or off. */
+.tick { display: flex; align-items: center; gap: .7rem; min-block-size: 2.75rem; font: 500 1rem/1.3 var(--sans); color: var(--pine); cursor: pointer; }
+
+.tick input {
+  appearance: none;
+  flex: none;
+  display: grid;
+  place-content: center;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  margin: 0;
+  border: 1.5px solid var(--rule);
+  background: var(--paper);
+  cursor: pointer;
+}
+
+.tick:hover input { border-color: var(--pine); }
+.tick input:checked { border-color: var(--rust); background: var(--rust); }
+.tick input:checked::before { content: ""; inline-size: .36rem; block-size: .68rem; border: solid var(--paper); border-width: 0 2px 2px 0; translate: 0 -.09rem; rotate: 42deg; }
+
+.press {
+  font: 500 1rem/1.3 var(--sans);
+  color: var(--pine);
+  background: none;
+  border: 1.5px solid var(--rule);
+  border-radius: 2rem;
+  min-block-size: 2.75rem;
+  padding: .3rem 1.25rem;
+  cursor: pointer;
+}
+
+.press:hover { border-color: var(--pine); }
+
+/* Text and marks that belong to one state of a figure. */
+.plate:has([value="first"]:checked) .second,
+.plate:has([value="second"]:checked) .first { display: none; }
+
+/* Captions share one cell, so a longer one never pushes the drawing around. */
+.says { display: grid; }
+.says > * { grid-area: 1 / 1; }
+.plate:has([value="first"]:checked) .says .second,
+.plate:has([value="second"]:checked) .says .first { display: block; visibility: hidden; }
+
+.tally { font-size: clamp(2.6rem, 1.6rem + 2.6vw, 3.6rem); line-height: 1; letter-spacing: -.03em; color: var(--pine); font-variant-numeric: lining-nums; }
+.tally + p { margin-block-start: .3rem; font-size: 1.1875rem; line-height: 1.35; }
+
+/* ---------- Glosses: a plain-language note on a term ---------- */
+
+.gloss {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  text-decoration: underline dotted 1.5px var(--rule);
+  text-underline-offset: .22em;
+  cursor: help;
+}
+
+.gloss:hover { text-decoration-color: var(--rust); }
+
+.gloss-note {
+  inset: auto;
+  margin: .5rem 0;
+  border: 0;
+  padding: .85rem 1.1rem .95rem;
+  inline-size: max-content;
+  max-inline-size: min(22rem, 100vw - 2 * var(--gutter));
+  background: var(--pine);
+  color: var(--paper);
+  font-size: 1.125rem;
+  line-height: 1.42;
+  position-area: block-end span-inline-end;
+  position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+}
+
+/* ---------- Smaller screens ---------- */
+
+@media (width < 56rem) {
+  .onward { grid-template-columns: minmax(0, 1fr); row-gap: .7rem; }
+  .plate { grid-template-columns: minmax(0, 1fr); margin-inline: calc(-1 * var(--gutter)); padding: 1.75rem var(--gutter) 2rem; }
+  .drawing { grid-area: auto; margin-block-start: 1.5rem; }
+}
+
+@media (forced-colors: active) {
+  .switch label:has(:checked) { border-color: Highlight; }
+  .tick input { forced-color-adjust: none; }
+}
+
+@media print {
+  .controls .switch, .controls .tick, .press { display: none; }
+  .plate { display: block; padding: 0; margin: 0; break-inside: avoid; }
+}
+
+/* ============================================================
+   Figures
+   ============================================================ */
+
+/* ---------- Measuring an AI rollout ----------
+
+   The score is worked out here, not typed in. A pick is right when the team it
+   names is the team the case belongs to, each right pick adds one to a counter, and
+   the counter is the big number. */
+
+.trial { counter-reset: cases right; }
+
+.cases { inline-size: 100%; border-collapse: collapse; font-size: 1.1875rem; line-height: 1.3; }
+.cases th, .cases td { text-align: start; font-weight: 400; padding: .5rem .75rem .5rem 0; border-block-end: 1px solid var(--line); }
+.cases thead th { font: 500 .8125rem/1.4 var(--sans); color: var(--quiet); padding-block-start: 0; border-color: var(--rule); }
+.cases td { font: 500 .9375rem/1.3 var(--sans); inline-size: 7.2rem; }
+.cases tbody tr { counter-increment: cases; }
+.cases td > span { position: relative; }
+
+.trial [data-team] { color: var(--pine); }
+
+.trial:has(.reveal :checked) :is(
+  [data-case="orders"] [data-team="orders"], [data-case="billing"] [data-team="billing"],
+  [data-case="repairs"] [data-team="repairs"], [data-case="returns"] [data-team="returns"]
+) { counter-increment: right; }
+
+.trial:has(.reveal :checked) :is(
+  [data-case="orders"] [data-team]:not([data-team="orders"]), [data-case="billing"] [data-team]:not([data-team="billing"]),
+  [data-case="repairs"] [data-team]:not([data-team="repairs"]), [data-case="returns"] [data-team]:not([data-team="returns"])
+) { color: var(--rust); text-decoration: line-through 1.5px; }
+
+.trial:not(:has(.reveal :checked)) .belongs > span { visibility: hidden; }
+.trial .belongs { background: linear-gradient(var(--line), var(--line)) 0 calc(50% + .1rem) / 1.4rem 1px no-repeat; }
+.trial:has(.reveal :checked) .belongs { background: none; }
+
+.trial .tally::before { content: counter(cases) " of " counter(cases); }
+.trial:has(.reveal :checked) .tally::before { content: counter(right) " of " counter(cases); }
+.trial:has(.reveal :checked) .unmarked, .trial:not(:has(.reveal :checked)) .marked { display: none; }
+
+/* The table has to come first in the document for the counting to be done by the
+   time the score is written, so the score is moved into place afterwards. */
+.trial .drawing { order: 0; }
+.trial figcaption { grid-area: 2 / 1; }
+
+@media (width < 34rem) {
+  .cases { font-size: 1.0625rem; }
+  .cases td { inline-size: 5.1rem; font-size: .8125rem; padding-inline-end: .35rem; }
+}
+
+/* ---------- Two defect trackers ----------
+
+   One row per defect. When the trackers agree, the two halves read as one stripe,
+   which is what the cover shows. */
+
+.records { inline-size: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0 .25rem; line-height: 1.25; }
+.records th { font-weight: 400; text-align: start; }
+.records thead th { font: 500 .8125rem/1.4 var(--sans); color: var(--quiet); padding-inline-start: 1rem; }
+.records th:first-child { inline-size: 4.6rem; padding: 0; font-variant-numeric: lining-nums tabular-nums; }
+.records td { padding: 0; block-size: 4.35rem; }
+
+.records td > span {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  block-size: 100%;
+  min-block-size: 4.35rem;
+  padding-inline: 1rem;
+  background: var(--cloth);
+  color: var(--on);
+  transition: background-color .25s;
+}
+
+.records td + td > .first, .records .elsewhere td + td > span { margin-inline-start: .25rem; }
+.records i { font-size: .86em; }
+.records .resolved { --cloth: #3c5a72; --on: #fbf6ea; }
+.records .progress { --cloth: #d39a3f; --on: #1d1f1c; }
+.records .open     { --cloth: #e9dfc8; --on: #1d1f1c; }
+.records .elsewhere td > span { background: none; color: var(--quiet); outline: 1px dashed var(--rule); outline-offset: -1px; }
+
+.sync:has([value="keep"]:checked) .cleared,
+.sync:has([value="clear"]:checked) .kept { display: none; }
+
+.sync .rule { flex-wrap: wrap; }
+.sync .rule legend { color: var(--quiet); font-size: .875rem; }
+.sync .rule { margin-block-start: .4rem; }
+.sync:has([value="second"]:checked) .unowned th { text-decoration: underline 2px var(--rust); text-underline-offset: .25em; }
+
+@media (width < 34rem) {
+  .records { font-size: 1.125rem; }
+  .records th:first-child { inline-size: 3.2rem; }
+  .records td > span { padding-inline: .7rem; }
+}
+
+/* ---------- Closures ----------
+
+   Scopes really are nested, so they're drawn that way. */
+
+.code {
+  padding: 1rem 1.1rem;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: .84rem;
+  line-height: 1.65;
+  white-space: pre-wrap;
+}
+
+.code code { font-size: 1em; }
+.code mark { background: none; color: inherit; border-block-end: 2px solid var(--rust); }
+
+.frames .frame { padding: .85rem 1.15rem 1.15rem; border: 1.5px solid var(--rule); }
+.frame .frame { margin: 1rem 0 0 clamp(.75rem, 3cqi, 2rem); }
+.frame > p { font: 500 .8125rem/1.5 var(--sans); color: var(--quiet); }
+.frame > p code { font-size: 1em; }
+.frame ul { display: flex; flex-wrap: wrap; gap: .4rem; margin-block-start: .45rem; }
+
+.frame li {
+  padding: .32rem .8rem;
+  font: .9375rem/1.4 var(--mono);
+  background: #b04c2a;
+  color: #fff8ea;
+  border: 1.5px solid transparent;
+}
+
+.frame li.more { font: italic 1.125rem/1.2 var(--serif); }
+.scope:has([value="second"]:checked) .unused { background: none; color: var(--quiet); border: 1.5px dashed var(--line); }
+
+.closure { margin: 1rem 0 0 clamp(.75rem, 3cqi, 2rem); padding: .75rem 1.1rem; background: var(--pine); color: var(--paper); }
+.closure p { font-size: 1.1875rem; line-height: 1.3; }
+
+/* Two runs, side by side, lasting as long as they really did. */
+
+@property --elapsed { syntax: "<integer>"; inherits: false; initial-value: 0; }
+@keyframes run { from { inline-size: 0; } }
+@keyframes stopwatch { from { --elapsed: 0; } }
+
+.laps { display: grid; gap: 1.4rem; }
+.laps dt { font: 500 .9375rem/1.4 var(--sans); color: var(--pine); }
+.laps dd { display: flex; align-items: center; gap: 1rem; margin-block-start: .35rem; font-size: 1.5rem; font-variant-numeric: lining-nums tabular-nums; color: var(--pine); white-space: nowrap; }
+.laps dd::before { content: ""; block-size: 2.4rem; inline-size: calc((100% - 6rem) * var(--share)); background: #b04c2a; }
+.laps div:first-child dd::before { background: #75503f; }
+
+.go { display: inline-grid; place-items: center; justify-self: start; }
+.go:has(:focus-visible) { outline: 2px solid var(--rust); outline-offset: .3rem; }
+.go .stop, .go:has(:checked) .start { display: none; }
+.go:has(:checked) .stop { display: inline; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .race:has(:checked) dd { font-size: 0; }
+  .race:has(:checked) dd::before { animation: run var(--time) linear both; }
+  .race:has(:checked) dd::after {
+    --elapsed: var(--hundredths);
+    animation: stopwatch var(--time) linear both;
+    counter-reset: whole calc(round(down, var(--elapsed) / 100, 1)) part mod(var(--elapsed), 100);
+    content: counter(whole) "." counter(part, decimal-leading-zero) " s";
+    font-size: 1.5rem;
+  }
+}
+
+/* ---------- Folds ----------
+
+   Thirty passages from five books. Switching moves the same thirty letters. */
+
+.folds .drawing {
+  --cell: calc((100% - 9rem) / 6);
+  --gap: 1.5rem;
+  position: relative;
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  grid-template-rows: calc((100% - var(--gap)) / 5 + var(--gap)) 1fr;
+  block-size: clamp(20rem, 56svh, 27rem);
+}
+
+.held, .train { grid-column: 1; padding-block-start: 1.15rem; padding-inline-end: 1rem; font: 500 .8125rem/1.4 var(--sans); color: var(--quiet); }
+.train { grid-row: 2; }
+.passages { grid-area: 1 / 2 / 3 / 3; display: grid; position: relative; }
+
+/* The line between what the model trains on and what it's tested on. */
+.passages::before { content: ""; position: absolute; inset: calc((100% - var(--gap)) / 5 + var(--gap) / 2) 0 auto; border-block-start: 2px solid var(--rust); }
+
+.book { display: contents; }
+
+.book b {
+  grid-area: 1 / 1;
+  display: grid;
+  place-content: center;
+  inline-size: calc(100% / 6);
+  block-size: calc((100% - var(--gap)) / 5);
+  font-weight: 400;
+  font-size: clamp(2rem, 1.2rem + 2.3vw, 3.4rem);
+  line-height: 1;
+  color: light-dark(var(--ink-a), var(--ink-b));
+  translate: calc(var(--x) * 100%) calc(var(--y) * 100% + min(var(--y), 1) * var(--gap));
+}
+
+.folds:has([value="second"]:checked) .book b {
+  translate: calc(var(--n) * 100%) calc(var(--book) * 100% + min(var(--book), 1) * var(--gap));
+}
+
+.book b:nth-child(1) { --n: 0; }
+.book b:nth-child(2) { --n: 1; }
+.book b:nth-child(3) { --n: 2; }
+.book b:nth-child(4) { --n: 3; }
+.book b:nth-child(5) { --n: 4; }
+.book b:nth-child(6) { --n: 5; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .book b { transition: translate .7s var(--slow) calc(var(--n) * 25ms); }
+}
+
+@media (width < 34rem) {
+  .folds .drawing { grid-template-columns: 5.2rem 1fr; block-size: 20rem; }
+}
+
+/* ---------- Tufts SIS Modern ----------
+
+   One made-up page. Until a module is on, its part of the page keeps the colors
+   typed into it. Once it's on, that part reads from the shared values instead, and
+   dark mode changes nothing but those. */
+
+.screen {
+  --s-page: #fbfaf5;
+  --s-ink: #263029;
+  --s-quiet: #636b62;
+  --s-line: #d9d9cc;
+  --s-key: #1f4a3b;
+  --s-on-key: #fbfaf5;
+
+  min-block-size: 24rem;
+  padding: 6px;
+  background: #fff;
+  color: #222;
+  color-scheme: only light;
+  border: 1px solid #9a9a9a;
+  font: 12px/1.3 Arial, Helvetica, sans-serif;
+  font-variant-numeric: normal;
+  overflow: clip;
+}
+
+.layers:has([value="dark"]:checked) .screen {
+  --s-page: #17231f;
+  --s-ink: #ecebdf;
+  --s-quiet: #a7b0a4;
+  --s-line: #33443d;
+  --s-key: #e6b98f;
+  --s-on-key: #17231f;
+}
+
+.layers:has([value="dark"]:checked) .screen { background: var(--s-page); border-color: var(--s-line); }
+
+.s-nav { display: flex; gap: 2px; padding: 3px 5px; background: #d6dfea; border: 1px solid #7f9db9; }
+.s-nav li { color: #004b91; text-decoration: underline; }
+.s-nav li + li::before { content: "> "; display: inline-block; padding-inline: 3px; color: #555; }
+
+.s-table { inline-size: 100%; margin-block: 8px; border-collapse: collapse; background: #fff; }
+.s-table caption { padding: 3px 5px; background: #36639d; color: #fff; font-weight: 700; text-align: start; }
+.s-table th, .s-table td { padding: 1px 4px; border: 1px solid #9a9a9a; text-align: start; font-weight: 400; }
+.s-table thead th { background: #dcdcdc; font-weight: 700; }
+.s-table tbody th { color: #004b91; text-decoration: underline; }
+.s-table tbody tr:nth-child(even) { background: #f2f2cf; }
+
+.s-form { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 5px; background: #eee; border: 1px solid #9a9a9a; }
+.s-form input { font: inherit; inline-size: 90px; padding: 1px 2px; border: 1px solid #7f9db9; background: #fff; color: #222; }
+.s-form button { font: inherit; padding: 1px 8px; border: 1px solid #666; background: linear-gradient(#fdfdfd, #cfcfcf); color: #222; }
+
+.layers:has([value="nav"]:checked) .s-nav {
+  gap: 1.6rem;
+  padding: 1rem 1.25rem;
+  background: var(--s-page);
+  border: 0;
+  border-block-end: 1px solid var(--s-line);
+  font: 500 .9375rem/1.4 var(--sans);
+  li { color: var(--s-quiet); text-decoration: none; }
+  li::before { content: none; }
+  li:nth-child(3) { color: var(--s-ink); box-shadow: 0 .45rem 0 -.3rem var(--s-key); }
+  li:last-child { margin-inline-start: auto; }
+}
+
+.layers:has([value="table"]:checked) .s-table {
+  margin-block: 0;
+  background: var(--s-page);
+  color: var(--s-ink);
+  font: 1.125rem/1.3 var(--serif);
+  caption { padding: 1.35rem 1.25rem .9rem; background: var(--s-page); color: var(--s-ink); font: 1.6rem/1.2 var(--serif); }
+  th, td { padding: .6rem .5rem; border: 0; border-block-end: 1px solid var(--s-line); }
+  :is(th, td):first-child { padding-inline-start: 1.25rem; }
+  thead th { background: none; color: var(--s-quiet); font: 500 .8125rem/1.4 var(--sans); }
+  tbody th { color: var(--s-ink); text-decoration: none; }
+  tbody tr:nth-child(even) { background: none; }
+}
+
+.layers:has([value="form"]:checked) .s-form {
+  gap: .75rem 1rem;
+  align-items: end;
+  padding: 1.25rem;
+  background: var(--s-page);
+  border: 0;
+  color: var(--s-quiet);
+  font: 500 .8125rem/1.4 var(--sans);
+  label { display: grid; gap: .3rem; }
+  input { inline-size: 10rem; padding: .6rem .75rem; border: 1px solid var(--s-line); background: transparent; color: var(--s-ink); font: 1.0625rem/1.2 var(--serif); }
+  button { padding: .72rem 1.3rem; border: 0; border-radius: 2rem; background: var(--s-key); color: var(--s-on-key); font: 500 .9375rem/1.2 var(--sans); }
+}
+
+.layers:has([value="nav"]:checked):has([value="table"]:checked):has([value="form"]:checked) .screen { padding: 0; border-color: var(--s-line); background: var(--s-page); }
+.layers .press { justify-self: start; }
+
+@media (width < 34rem) {
+  .layers:has([value="nav"]:checked) .s-nav { gap: 1rem; padding-inline: .9rem; font-size: .8125rem; }
+  .layers:has([value="table"]:checked) .s-table { font-size: 1rem; }
+  .layers:has([value="form"]:checked) .s-form input { inline-size: 8.4rem; }
+}
+
+/* ---------- Universal Machine and the skin-lesion scores ----------
+
+   Both are their covers, enlarged and labeled. */
+
+.ground { position: relative; block-size: clamp(21rem, 60svh, 29rem); font: 500 .875rem/1.35 var(--sans); overflow: clip; }
+
+.memory .ground { background: #d39a3f; color: #1d1f1c; }
+.memory .ground > p { position: absolute; }
+.col-stack { inset: 1.1rem auto auto 6%; }
+.col-heap { inset: 1.1rem auto auto 56%; }
+.call { inset-inline: 6% 56%; block-size: 2.5rem; display: flex; align-items: center; padding-inline: 1rem; background: #1d1f1c; color: #fbf3e2; }
+.call.one { inset-block-start: 3.2rem; }
+.call.two { inset-block-start: 6rem; }
+.call.pointer { inset-block-start: 8.8rem; background: #75503f; }
+.limit { inset: 64% 47% auto 0; border-block-start: 4px solid #1d1f1c; }
+.limit span { position: absolute; inset: .5rem 0 auto auto; inline-size: calc(16% - .5rem); }
+.outline { position: absolute; inset: 3.2rem 6% auto 56%; block-size: calc(100% - 11rem); border: 1.5px dashed #1d1f1c; }
+
+.state {
+  position: absolute;
+  inset: 8.8rem 56% auto 6%;
+  block-size: calc(100% - 11rem);
+  padding: .7rem 1rem;
+  color: #fbf3e2;
+  background: #1d1f1c;
+}
+
+/* The part below the limit. It's measured from the drawing's height, so it always
+   starts exactly at the line. */
+.memory .ground { container-type: size; }
+.over { position: absolute; inset: auto 0 0; block-size: calc(36cqb - 2.2rem); padding: .9rem 1rem; background: #b04c2a; }
+
+.memory:has([value="second"]:checked) .state { translate: calc(50cqi) -5.6rem; }
+.memory:has([value="second"]:checked) .over { opacity: 0; }
+.memory:has([value="second"]:checked) .outline { opacity: 0; }
+
+.scores .ground { background: #416a57; color: #fbf3e2; container-type: size; }
+.mark-line { position: absolute; inset: auto 0 calc((var(--v) - .5) / .5 * 92%); padding: .25rem 0 0 1rem; border-block-start: 1px solid rgb(251 243 226 / 28%); color: #e4ecdf; font-variant-numeric: tabular-nums; }
+
+.column {
+  position: absolute;
+  inset: auto 48.5% 0 4.2rem;
+  block-size: calc((var(--v) - .5) / .5 * 92%);
+  padding: 1rem 1.2rem;
+  background: #e9dfc8;
+  color: #1d1f1c;
+  font-size: 1rem;
+}
+
+.column b { display: block; font: 400 clamp(2.4rem, 1.5rem + 2.4vw, 3.4rem)/1 var(--serif); letter-spacing: -.03em; font-variant-numeric: lining-nums; margin-block-end: .3rem; }
+.column.weakest { inset-inline: calc(51.5% + .3rem) 1.2rem; background: #d39a3f; }
+.scores:has([value="first"]:checked) .weakest { translate: 0 100%; visibility: hidden; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .state { transition: translate .75s var(--slow); }
+  .over, .outline { transition: opacity .35s; }
+  .weakest { transition: translate .7s var(--slow), visibility .7s; }
+}
+
+@media (width < 34rem) {
+  .call, .state p { font-size: .8125rem; padding-inline: .7rem; }
+  .column { padding-inline: .8rem; font-size: .875rem; }
+}

@@ -3,147 +3,206 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
   <meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
   <title>Work, Joel Lawore</title>
-  <meta name="description" content="Joel Lawore’s experience at Wabtec and Tufts, and six projects with what each one showed and what it didn’t.">
-  <meta name="theme-color" content="#d9e4ee" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#231712" media="(prefers-color-scheme: dark)">
+  <meta name="description" content="Seven projects by Joel Lawore, two summers at Wabtec, and teaching at Tufts. Graduating in May 2027 and looking for software and forward-deployed engineering roles.">
+  <meta name="theme-color" content="#faf8f0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#142320" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/castoro.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/castoro-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/record.css">
+  <link rel="stylesheet" href="css/sleeves.css">
   <link rel="stylesheet" href="css/work.css">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Work, Joel Lawore">
+  <meta property="og:description" content="Seven projects by Joel Lawore, two summers at Wabtec, and teaching at Tufts. Graduating in May 2027 and looking for software and forward-deployed engineering roles.">
+  <meta property="og:url" content="https://www.joellawore.com/work.html">
+  <meta property="og:image" content="https://www.joellawore.com/assets/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Joel Lawore’s portrait on a record sleeve, with the record sliding out.">
+  <meta name="twitter:card" content="summary_large_image">
 </head>
-<body>
+<body id="top">
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="masthead">
-    <a class="name" href="./">Joel Lawore</a>
+  <header class="masthead wrap">
+    <a class="home-link" href="./">
+      <svg viewBox="0 5 53.5 44" width="53" height="44" aria-hidden="true"><use href="#jl"/></svg>
+      <span class="name-travels">Joel Lawore</span>
+    </a>
     <nav aria-label="Site">
       <ul role="list">
         <li><a href="work.html" aria-current="page">Work</a></li>
+        <li><a href="about.html">About</a></li>
         <li><a href="assets/joel-lawore-resume.pdf">Résumé</a></li>
       </ul>
     </nav>
   </header>
 
   <main id="main">
-    <div class="words page">
+    <header class="opening wrap">
       <h1>Work</h1>
-      <p class="standfirst">I finish at Tufts in May 2027, and I’m interested in <span class="keep">full-time</span> software engineering and forward-deployed engineering roles after that.</p>
-      <p class="facts"><a href="assets/joel-lawore-resume.pdf">One-page résumé (PDF)</a><span class="only-narrow"> · <a href="#projects">Projects</a></span></p>
+      <div>
+        <p class="lede">I spent two summers at Wabtec and helped teach programming languages in between. I graduate from Tufts in May 2027, and I’m looking for <span class="keep">full-time</span> software engineering and <span class="keep">forward-deployed</span> engineering roles.</p>
+        <ul class="links plain" role="list">
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="assets/joel-lawore-resume.pdf">One-page résumé (PDF)</a></li>
+          <li><a href="mailto:joellawore@gmail.com">Email me</a></li>
+        </ul>
+      </div>
+    </header>
 
-      <section id="experience" aria-labelledby="experience-title">
-        <h2 id="experience-title">Experience</h2>
+    <section class="projects singles wrap" id="projects" aria-labelledby="projects-title">
+      <div class="section-head">
+        <h2 id="projects-title">Projects</h2>
+      </div>
+      <div class="shelf">
+        <ul role="list">
+          <li style="--ground:#193e32; --print:#e9dfc8"><a href="projects/ai-evaluation.html">
+            <span class="spine" aria-hidden="true">Measuring an AI rollout</span>
+            <span class="single" style="--stamp:#d39a3f; view-transition-name:ai-evaluation"><img src="assets/covers/ai-evaluation.svg" width="400" height="400" alt=""></span>
+            <div class="about">
+              <h3>Measuring an AI rollout</h3>
+              <p>An AI that sorted 1,000 cases a day had been switched off. I found out why, and built a way to score the next one.</p>
+              <p class="plain">Wabtec, summer 2026</p>
+            </div>
+          </a></li>
+          <li style="--ground:#8fb0bf; --print:#1d2a33"><a href="projects/defect-tracking.html">
+            <span class="spine" aria-hidden="true">Keeping two defect trackers in sync</span>
+            <span class="single" style="--stamp:#8fb0bf; view-transition-name:defect-tracking"><img src="assets/covers/defect-tracking.svg" width="400" height="400" alt=""></span>
+            <div class="about">
+              <h3>Keeping two defect trackers in sync</h3>
+              <p>A daily script that made the second tracker agree with the first, before the morning review.</p>
+              <p class="plain">Wabtec, summer 2025</p>
+            </div>
+          </a></li>
+          <li style="--ground:#b04c2a; --print:#fbf3e2"><a href="projects/uscheme.html">
+            <span class="spine" aria-hidden="true">Leaner closures in µScheme</span>
+            <span class="single" style="--stamp:#e9dfc8; view-transition-name:uscheme"><img src="assets/covers/uscheme.svg" width="400" height="400" alt=""></span>
+            <div class="about">
+              <h3>Leaner closures in µScheme</h3>
+              <p>An interpreter that learned to carry less. One benchmark went from 5.14 seconds to 1.35.</p>
+              <p class="plain">Programming languages</p>
+            </div>
+          </a></li>
+          <li style="--ground:#e9dfc8; --print:#193e32"><a href="projects/readability.html">
+            <span class="spine" aria-hidden="true">A score too good to trust</span>
+            <span class="single" style="--stamp:#ad5030; view-transition-name:readability"><img src="assets/covers/readability.svg" width="400" height="400" alt=""></span>
+            <div class="about">
+              <h3>A score too good to trust</h3>
+              <p>My classifier scored 0.82. Then I found out it had been tested on books it had already seen.</p>
+              <p class="plain">Machine learning</p>
+            </div>
+          </a></li>
+          <li style="--ground:#3c5a72; --print:#f3ecdc"><a href="projects/sis-modern.html">
+            <span class="spine" aria-hidden="true">Tufts SIS Modern</span>
+            <span class="single" style="--stamp:#e9dfc8; view-transition-name:sis-modern"><img src="assets/covers/sis-modern.svg" width="400" height="400" alt=""></span>
+            <div class="about">
+              <h3>Tufts SIS Modern</h3>
+              <p>A new look for the student information system that you can take off again.</p>
+              <p class="plain">Interface design</p>
+            </div>
+          </a></li>
+          <li style="--ground:#d39a3f; --print:#1d1f1c"><a href="projects/universal-machine.html">
+            <span class="spine" aria-hidden="true">Universal Machine</span>
+            <span class="single" style="--stamp:#ad5030; view-transition-name:universal-machine"><img src="assets/covers/universal-machine.svg" width="400" height="400" alt=""></span>
+            <div class="about">
+              <h3>Universal Machine</h3>
+              <p>A virtual machine in C whose state was kept somewhere it couldn’t fit.</p>
+              <p class="plain">Systems, with a team</p>
+            </div>
+          </a></li>
+          <li style="--ground:#416a57; --print:#fbf3e2"><a href="projects/skin-lesions.html">
+            <span class="spine" aria-hidden="true">What the average hid</span>
+            <span class="single" style="--stamp:#d39a3f; view-transition-name:skin-lesions"><img src="assets/covers/skin-lesions.svg" width="400" height="400" alt=""></span>
+            <div class="about">
+              <h3>What the average hid</h3>
+              <p>A skin-lesion model that looked strong overall and weaker for one age group.</p>
+              <p class="plain">Machine learning</p>
+            </div>
+          </a></li>
+        </ul>
+      </div>
+    </section>
 
-        <article class="entry burgundy" id="wabtec-2026">
-          <h3>Wabtec, <i>Lead IT intern</i></h3>
-          <p class="when" style="--months:2">June to July 2026</p>
-          <p>Two separate projects.</p>
-          <h4>Evaluating an AI rollout</h4>
-          <p>A Salesforce Agentforce rollout that handled about 1,000 cases a day across 20 global teams had been reverted. I interviewed five stakeholders and traced the trouble to data, the model, prioritization, and feedback, which informed the fixes that restored case routing. Then I built a configurable evaluation in Python on the Salesforce API, with about 150 ground-truth cases across 15 representatives. It was the team’s first repeatable measure of classification accuracy and was selected for a planned proof of concept. I wrote a <span class="keep">10-page</span> findings report and a <span class="keep">23-page</span> enterprise AI playbook, and presented the lessons to the CIO and more than 30 attendees.</p>
+    <section class="jobs wrap" id="experience" aria-labelledby="experience-title">
+      <h2 id="experience-title">Experience</h2>
+
+      <article class="job" id="wabtec-2026">
+        <p class="when plain"><svg class="mark" viewBox="-100 -100 200 200" aria-hidden="true"><circle class="disc" r="100"/><circle class="hole" r="9"/><g><circle class="arc again wabtec" pathLength="24"/></g></svg><span>June to July 2026</span></p>
+        <div class="prose">
+          <h3>Lead IT intern <span>at Wabtec</span></h3>
+          <h4>An AI that had been switched off</h4>
+          <p>A Salesforce Agentforce rollout that handled about 1,000 cases a day across 20 global teams had been reverted. I interviewed five stakeholders and traced the trouble to data, evaluation, prioritization, and feedback, which informed the fixes that restored case routing.</p>
+          <p>Then I built the team’s first repeatable measure of how accurately it classified cases, wrote a <span class="keep">23-page</span> AI playbook, and presented the lessons to the CIO and more than 30 attendees. <a href="projects/ai-evaluation.html">How the evaluation worked</a></p>
           <h4>Least-privilege access</h4>
-          <p>I managed the winning team in the intern technology challenge. We built a Python and machine-learning pipeline that identifies employees eligible for least-privilege access to applications, and handed it off with GitLab CI/CD, Docker, scheduled runs, and automatic SQL uploads for Power BI.</p>
-        </article>
+          <p>Separately, I managed the winning team in the intern technology challenge. We built a Python and machine-learning pipeline that identifies employees eligible for <span class="keep">least-privilege</span> access to applications, and handed it off with GitLab CI/CD, Docker, scheduled runs, and automatic SQL uploads for Power BI.</p>
+        </div>
+      </article>
 
-        <article class="entry burgundy" id="wabtec-2025">
-          <h3>Wabtec, <i>Engineering intern</i></h3>
-          <p class="when" style="--months:4">May to August 2025</p>
-          <p>I automated defect updates from ClearQuest to GitLab, presented the work to senior leaders across the application teams, and handed it to a <span class="keep">full-time</span> engineer. <a href="projects/defect-tracking.html">How the sync worked</a></p>
-        </article>
-
-        <article class="entry olive" id="cs105">
-          <h3>Tufts, <i>Teaching assistant for CS105, Programming Languages</i></h3>
-          <p class="when" style="--months:5">September 2025 to January 2026</p>
-          <p>Office hours three times a week, and grading, for a course of more than 150 students: functional programming, type systems, and interpreter design.</p>
-        </article>
-
-        <article class="entry sky ongoing" id="outreach">
-          <h3>Tufts, <i>Access and outreach ambassador; customer service representative</i></h3>
-          <p class="when" style="--months:16">Since September 2025</p>
+      <article class="job" id="outreach">
+        <p class="when plain"><svg class="mark" viewBox="-100 -100 200 200" aria-hidden="true"><circle class="disc" r="100"/><circle class="hole" r="9"/><g><circle class="arc tours" pathLength="24"/></g></svg><span>Since September 2025</span></p>
+        <div class="prose">
+          <h3>Access and outreach ambassador, customer service representative <span>at Tufts</span></h3>
           <p>I represent Tufts on tours and admissions panels, meeting more than 30 prospective students and family members a week. I also coordinated outreach and show logistics across ten a cappella and dance groups for the Voices of Tufts Supershow.</p>
-        </article>
-      </section>
+        </div>
+      </article>
 
-      <section id="leadership" aria-labelledby="leadership-title">
-        <h2 id="leadership-title">Leadership</h2>
+      <article class="job" id="cs105">
+        <p class="when plain"><svg class="mark" viewBox="-100 -100 200 200" aria-hidden="true"><circle class="disc" r="100"/><circle class="hole" r="9"/><g><circle class="arc cs105" pathLength="24"/></g></svg><span>September 2025 to January 2026</span></p>
+        <div class="prose">
+          <h3>Teaching assistant for CS 105, Programming Languages <span>at Tufts</span></h3>
+          <p>Office hours three times a week, and grading, for a course of more than 150 students: functional programming, type systems, and interpreter design.</p>
+        </div>
+      </article>
 
-        <article class="entry forest ongoing" id="daily-flame">
-          <h3>Tufts Daily Flame, <i>Co-president</i></h3>
-          <p class="when" style="--months:16">Since September 2025; co-president since May 2026</p>
-          <p>A fellowship of more than 100 students, where I directly manage six or seven leaders. I started as founding lead. I also founded Men of Iron and designed its weekly format and team roles; it grew from three or four active men to between ten and fifteen a week.</p>
-        </article>
+      <article class="job" id="wabtec-2025">
+        <p class="when plain"><svg class="mark" viewBox="-100 -100 200 200" aria-hidden="true"><circle class="disc" r="100"/><circle class="hole" r="9"/><g><circle class="arc wabtec" pathLength="24"/></g></svg><span>May to August 2025</span></p>
+        <div class="prose">
+          <h3>Engineering intern <span>at Wabtec</span></h3>
+          <p>I automated defect updates from ClearQuest to GitLab, presented the work to senior leaders across the application teams, and handed it to a <span class="keep">full-time</span> engineer. <a href="projects/defect-tracking.html">How the sync worked</a></p>
+        </div>
+      </article>
+    </section>
 
-        <article class="entry navy" id="black-mens-group">
-          <h3>Tufts Black Men’s Group, <i>Co-president</i></h3>
-          <p class="when" style="--months:9">September 2025 to May 2026</p>
+    <section class="jobs wrap" id="leadership" aria-labelledby="leadership-title">
+      <h2 id="leadership-title">Leadership</h2>
+
+      <article class="job" id="daily-flame">
+        <p class="when plain"><svg class="mark" viewBox="-100 -100 200 200" aria-hidden="true"><circle class="disc" r="100"/><circle class="hole" r="9"/><g><circle class="arc flame" pathLength="24"/></g></svg><span>Since September 2025</span></p>
+        <div class="prose">
+          <h3>Co-president <span>of Tufts Daily Flame</span></h3>
+          <p>A fellowship of more than 100 students, where I directly manage six or seven leaders. I was founding lead until May 2026. I also founded Men of Iron and designed its weekly format and team roles; it grew from three or four active men to between ten and fifteen a week.</p>
+        </div>
+      </article>
+
+      <article class="job" id="black-mens-group">
+        <p class="when plain"><svg class="mark" viewBox="-100 -100 200 200" aria-hidden="true"><circle class="disc" r="100"/><circle class="hole" r="9"/><g><circle class="arc bmg" pathLength="24"/></g></svg><span>September 2025 to May 2026</span></p>
+        <div class="prose">
+          <h3>Co-president <span>of the Tufts Black Men’s Group</span></h3>
           <p>One person had been running an organization of 20 to 25 participants. I rebuilt it around a leadership team of seven, with a governance framework and a task dashboard. The Africana Center formally adopted the model.</p>
-        </article>
-      </section>
-    </div>
+        </div>
+      </article>
+    </section>
 
-    <section class="stage catalog" id="projects" aria-labelledby="projects-title">
-      <h2 id="projects-title">Projects</h2>
-      <ul role="list">
-        <li>
-          <svg class="incipit" viewBox="0 0 400 72" preserveAspectRatio="none" aria-hidden="true" style="view-transition-name:defect-tracking">
-            <path class="c-forest" d="M0 0h400v15H0z"/><path class="c-olive" d="M0 19h400v15H0z"/><path class="c-sky" d="M0 38h400v15H0z"/>
-            <path class="c-forest" d="M0 57h199v15H0z"/><path class="c-sky" d="M201 57h199v15H201z"/>
-          </svg>
-          <h3><a href="projects/defect-tracking.html">Defect tracking</a></h3>
-          <p>A daily script that kept two trackers in agreement before the morning review.</p>
-        </li>
-        <li>
-          <svg class="incipit" viewBox="0 0 400 72" preserveAspectRatio="none" aria-hidden="true" style="view-transition-name:uscheme">
-            <path class="c-brown" d="M0 0h400v34H0z"/><path class="c-burgundy" d="M0 38h105v34H0z"/>
-          </svg>
-          <h3><a href="projects/uscheme.html">µScheme closures</a></h3>
-          <p>An interpreter that learned to carry less. One benchmark went from 5.14 seconds to 1.35.</p>
-        </li>
-        <li>
-          <svg class="incipit" viewBox="0 0 400 72" preserveAspectRatio="none" aria-hidden="true" style="view-transition-name:sis-modern">
-            <path class="c-soft" d="M0 0h190v5H0zM0 8.4h190v5H0zM0 16.8h190v5H0zM0 25.2h190v5H0zM0 33.6h190v5H0zM0 42h190v5H0zM0 50.4h190v5H0zM0 58.8h190v5H0zM0 67h190v5H0z"/>
-            <path class="c-cream" d="M204 0h196v72H204z"/><path class="c-olive" d="M216 12h120v9H216zM216 32h84v9H216zM216 52h146v9H216z"/>
-          </svg>
-          <h3><a href="projects/sis-modern.html">Tufts SIS Modern</a></h3>
-          <p>A reversible stylesheet for the student information system.</p>
-        </li>
-        <li>
-          <svg class="incipit" viewBox="0 0 400 72" preserveAspectRatio="none" aria-hidden="true" style="view-transition-name:readability">
-            <path class="c-burgundy" d="M0 0h31v13H0zM96 14.75h31v13H96zM32 29.5h31v13H32zM160 44.25h31v13H160zM64 59h31v13H64zM128 29.5h31v13H128zM208 0h192v13H208z"/>
-            <path class="c-navy" d="M32 0h31v13H32zM128 14.75h31v13H128zM0 29.5h31v13H0zM64 44.25h31v13H64zM160 59h31v13H160zM96 44.25h31v13H96zM208 14.75h192v13H208z"/>
-            <path class="c-olive" d="M64 0h31v13H64zM0 14.75h31v13H0zM160 29.5h31v13H160zM32 44.25h31v13H32zM128 59h31v13H128zM160 14.75h31v13H160zM208 29.5h192v13H208z"/>
-            <path class="c-cream" d="M96 0h31v13H96zM32 14.75h31v13H32zM64 29.5h31v13H64zM128 44.25h31v13H128zM0 59h31v13H0zM160 0h31v13H160zM208 44.25h192v13H208z"/>
-            <path class="c-forest" d="M128 0h31v13H128zM64 14.75h31v13H64zM96 29.5h31v13H96zM0 44.25h31v13H0zM32 59h31v13H32zM96 59h31v13H96zM208 59h192v13H208z"/>
-          </svg>
-          <h3><a href="projects/readability.html">Readability classification</a></h3>
-          <p>A classifier whose first score was too good, and why I stopped trusting it.</p>
-        </li>
-        <li>
-          <svg class="incipit" viewBox="0 0 400 72" preserveAspectRatio="none" aria-hidden="true" style="view-transition-name:universal-machine">
-            <path class="c-navy" d="M0 0h260v34H0zM0 38h60v34H0z"/><path class="c-burgundy" d="M260 0h84v34H260z"/><path class="c-navy" d="M274 38h126v34H274z"/><path class="c-soft" d="M259 0h2.5v72H259z"/>
-          </svg>
-          <h3><a href="projects/universal-machine.html">Universal Machine</a></h3>
-          <p>Profiling a virtual machine in C with a team, and moving its state somewhere it fit.</p>
-        </li>
-        <li>
-          <svg class="incipit" viewBox="0 0 400 72" preserveAspectRatio="none" aria-hidden="true" style="view-transition-name:skin-lesions">
-            <path class="c-forest" d="M0 0h338.4v34H0z"/><path class="c-burgundy" d="M0 38h235.2v34H0z"/>
-          </svg>
-          <h3><a href="projects/skin-lesions.html">Skin-lesion classification</a></h3>
-          <p>Strong on average, weaker for one age group, and not ready for a clinic.</p>
-        </li>
-      </ul>
+    <section class="opening tools wrap" aria-labelledby="tools-title">
+      <h2 id="tools-title">Tools</h2>
+      <p>Python, SQL, C and C++, and Standard ML. I’ve worked with pandas, <span class="keep">scikit-learn</span>, Docker, GitLab CI/CD, Salesforce APIs, Excel, and Power BI.</p>
     </section>
   </main>
 
-  <footer class="colophon">
-    <ul role="list">
-      <li><a href="mailto:joellawore@gmail.com">joellawore@gmail.com</a></li>
-      <li><a rel="me" href="https://github.com/joellawore">GitHub</a></li>
-      <li><a rel="me" href="https://www.linkedin.com/in/joellawore/">LinkedIn</a></li>
-    </ul>
+  <footer class="colophon-line wrap">
+    <a href="mailto:joellawore@gmail.com">joellawore@gmail.com</a>
+    <a href="colophon.html">How this works without JavaScript</a>
   </footer>
+
+  <svg hidden aria-hidden="true">
+    <symbol id="jl" viewBox="0 0 56 54" overflow="visible">
+      <path d="M6 5h26v1.7c-6.6.5-7.6 1.7-7.6 6.2v19c0 11-5.9 17.2-14.3 17.2-5 0-9-2.9-9-7.1 0-2.7 1.8-4.6 4.2-4.6 2.3 0 4 1.7 4 4 0 2-1.4 3-1.4 4.2 0 1 1.1 1.6 2.9 1.6 4.1 0 6-3.8 6-11.7V12.9c0-4.5-1.3-5.7-10.8-6.2Z"/>
+      <path d="M26.8 12.6h19v1.6c-6.3.7-7.8 1.4-7.8 5.6v21.7c0 3.5.9 4.5 4.3 4.5 5.4 0 8.8-2.8 11-10l1.6.2L53.3 48H21v-1.5c7.3-.6 9.5-1.7 9.5-6.4V19.8c0-4.2-.7-5-3.7-5.6Z"/>
+    </symbol>
+  </svg>
 </body>
 </html>

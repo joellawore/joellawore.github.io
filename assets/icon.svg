@@ -1,7 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" fill="#d9e4ee"/>
-  <path fill="#6f2234" d="M3 0h5v11H3zM3 19h5v6H3z"/>
-  <path fill="#422c21" d="M10 0h5v28h-5z"/>
-  <path fill="#f8f2e6" d="M17 0h5v32h-5z"/>
-  <path fill="#2b4a3b" d="M24 8h5v17h-5z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-100 -100 200 200">
+  <circle r="100" fill="#171816"/>
+  <g transform="rotate(206.1) scale(1 -1)" fill="none" stroke-width="13">
+    <circle r="86" stroke="#c4602f" stroke-dasharray="4 24" stroke-dashoffset="0" pathLength="24"/>
+    <circle r="86" stroke="#c4602f" stroke-dasharray="2 24" stroke-dashoffset="-13" pathLength="24"/>
+    <circle r="70" stroke="#d39a3f" stroke-dasharray="5 24" stroke-dashoffset="-4" pathLength="24"/>
+    <circle r="70" stroke="#5b9378" stroke-dasharray="10.5 24" stroke-dashoffset="-9.24" pathLength="24"/>
+    <circle r="54" stroke="#e9dfc8" stroke-dasharray="19.74 24" stroke-dashoffset="0" pathLength="24"/>
+  </g>
+  <circle r="36" fill="#ad5030"/>
+  <circle r="6" fill="#faf8f0"/>
 </svg>

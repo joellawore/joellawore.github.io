@@ -1,0 +1,239 @@
+/* The record.
+
+   Two years of one person's life, pressed into a disc. Each ring is a part, one
+   full turn is twenty-four months, and a groove runs for as long as the part did.
+   Time goes round against the clock, because a record turns with it.
+
+   Everything below runs on one number, --t: months since the start of May 2025. */
+
+/* ---------- The data ----------
+
+   This is the whole chart. Months are counted from May 2025, which is 0, and
+   --to is where the part stops, so June and July 2026 is 13 to 15. Parts that are
+   still going run to 24 and are drawn as far as today. The audio is rendered from
+   the same numbers, in tools/press.py. */
+
+:root {
+  --now: 19.74;     /* 23 December 2026 */
+  --recorded: 20;   /* the end of this month, where the music stops */
+}
+
+.wabtec { --i: 0; --c: #b8522f; --from: 0; --to: 4; --again: 13; --until: 15; }
+.cs105  { --i: 1; --c: #d39a3f; --from: 4; --to: 9; }
+.tufts  { --i: 2; --c: #75503f; --from: 0; --to: 24; }
+.flame  { --i: 3; --c: #4f7f68; --from: 4; --to: 24; }
+.bmg    { --i: 4; --c: #3c5a72; --from: 4; --to: 13; }
+.tours  { --i: 5; --c: #8fb0bf; --from: 4; --to: 24; }
+.music  { --i: 6; --c: #e9dfc8; --from: 0; --to: 24; }
+
+/* ---------- The clock ---------- */
+
+@property --t   { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --off { syntax: "<number>"; inherits: true; initial-value: 0; }
+
+@keyframes clock {
+  0%, 4% { --t: 0; }   /* one bar for the needle to find the groove */
+  100%   { --t: 24; }
+}
+
+/* The clock starts when the audio does and stops when it stops. --off is the
+   distance between what the clock says and what the needle is resting on, which
+   is today until someone presses play or picks a part. */
+.clock {
+  --rest: calc(1 - min(1, var(--t) * 1000));
+  --cued: 0;
+  --cue: var(--now);
+  --off: calc(var(--cued) * (var(--cue) - var(--t)) + (1 - var(--cued)) * var(--rest) * (var(--now) - var(--t)));
+  --at: calc(var(--t) + var(--off));
+  animation: clock 50s linear infinite paused;
+  transition: --off 1.15s cubic-bezier(.35, 0, .15, 1);
+}
+
+.clock:has(audio:playing:not(:buffering)) {
+  --off: 0;
+  animation-play-state: running;
+}
+
+/* 1 while a part is under the needle, 0 while it isn't. */
+.sounds {
+  --on: calc(
+    clamp(0, (var(--at) - var(--from)) * 1000 + 1, 1) * clamp(0, (min(var(--to), var(--recorded)) - var(--at)) * 1000, 1)
+    + clamp(0, (var(--at) - var(--again, 99)) * 1000, 1) * clamp(0, (var(--until, 0) - var(--at)) * 1000, 1)
+  );
+}
+
+@counter-style month {
+  system: fixed 0;
+  symbols:
+    "May 2025" "June 2025" "July 2025" "August 2025" "September 2025" "October 2025"
+    "November 2025" "December 2025" "January 2026" "February 2026" "March 2026" "April 2026"
+    "May 2026" "June 2026" "July 2026" "August 2026" "September 2026" "October 2026"
+    "November 2026" "December 2026" "January 2027" "February 2027" "March 2027" "April 2027"
+    "May 2027";
+}
+
+.month::before {
+  counter-reset: month round(down, var(--at) + .01, 1);
+  content: counter(month, month);
+}
+
+/* ---------- The disc ---------- */
+
+.record {
+  position: relative;
+  inline-size: var(--d);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #171816;
+  box-shadow: 0 1px 2px rgb(26 23 20 / 25%), 0 1.6rem 2.6rem -1rem rgb(26 23 20 / 34%);
+}
+
+.record > * { position: absolute; inset: 0; border-radius: 50%; }
+
+.turning { rotate: calc(var(--at) * 15deg); will-change: rotate; }
+.turning svg { inline-size: 100%; block-size: 100%; overflow: visible; }
+
+.arc {
+  r: calc(90.2px - var(--i) * 7.55px);
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 7.1px;
+  /* One pixel is one month here, because every circle is told it's 24 long. Firefox
+     won't take a sum in this property unless it has a unit. */
+  stroke-dasharray: calc((min(var(--to), var(--now)) - var(--from) - .06) * 1px) 24px;
+  stroke-dashoffset: calc((-.03 - var(--from)) * 1px);
+  transition: opacity .3s;
+}
+
+.arc.again {
+  stroke-dasharray: calc((var(--until) - var(--again) - .06) * 1px) 24px;
+  stroke-dashoffset: calc((-.03 - var(--again)) * 1px);
+}
+
+/* While the record plays, the grooves that are sounding stand out from the rest. */
+.clock:has(audio:playing) .arc:not(.ahead) {
+  --on: calc(clamp(0, (var(--at) - var(--from)) * 1000 + 1, 1) * clamp(0, (min(var(--to), var(--recorded)) - var(--at)) * 1000, 1));
+  opacity: calc(.38 + .62 * var(--on));
+}
+
+.clock:has(audio:playing) .arc.again {
+  --on: calc(clamp(0, (var(--at) - var(--again)) * 1000, 1) * clamp(0, (var(--until) - var(--at)) * 1000, 1));
+}
+
+/* What's still to come. */
+.arc.ahead {
+  stroke-opacity: .17;
+  stroke-dasharray: calc((24 - var(--now) - .06) * 1px) 24px;
+  stroke-dashoffset: calc((-.03 - var(--now)) * 1px);
+}
+
+/* Light and grooves stay where they are while the disc turns underneath them. */
+.grooves {
+  background: repeating-radial-gradient(circle closest-side, transparent 0 .45%, rgb(0 0 0 / 38%) .6% .75%, transparent .9%);
+  mask: radial-gradient(circle closest-side, transparent 41%, #000 41.4% 98%, transparent 98.6%);
+}
+
+.light {
+  background: conic-gradient(from 20deg,
+    transparent 0 4%, rgb(255 255 255 / 18%) 9%, transparent 15% 30%,
+    rgb(255 255 255 / 8%) 36%, transparent 42% 54%, rgb(255 255 255 / 17%) 59%,
+    transparent 66% 82%, rgb(255 255 255 / 7%) 87%, transparent 92%);
+  mask: radial-gradient(circle closest-side, transparent 33.4%, #000 33.8%);
+  box-shadow: inset 0 0 0 1px #050505, inset 0 0 0 3px #3b3a36, inset 0 0 0 4px #111;
+}
+
+/* The label, printed upright when the needle rests on today. */
+.label-paper {
+  fill: #ad5030;
+}
+.label-ring { fill: none; stroke: #ecb988; stroke-width: .5; }
+.label-print { rotate: calc(var(--now) * -15deg); fill: #f7ead2; color: #f7ead2; }
+.label-print text { font: 5.3px var(--serif); text-anchor: middle; }
+.label-print .fine { font: 500 2.75px var(--sans); }
+
+/* Scratched into the run-out, where cutting engineers leave messages. */
+.etched {
+  font: italic 4.1px var(--serif);
+  letter-spacing: .32px;
+  fill: #6b6a62;
+  transition: fill .2s;
+}
+
+/* ---------- The needle ----------
+
+   A stylus reads one groove. This reads every ring at once, along a line, the
+   way the comb of a disc music box does. */
+
+.needle.needle {
+  inset: -1.1rem auto auto calc(50% - 1px);
+  inline-size: 2px;
+  block-size: calc(1.1rem + var(--d) * .3275);
+  border-radius: 1px;
+  background: #f7f1df;
+  box-shadow: 1px 2px 5px rgb(0 0 0 / 65%);
+}
+
+.needle::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto auto 50%;
+  inline-size: .6rem;
+  block-size: .6rem;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: var(--rust);
+}
+
+/* ---------- The play button ---------- */
+
+/* The browser's own player, cut down to its play button. At this width Firefox and
+   Safari show nothing else. Chrome and Edge need more room before they'll show the
+   button at all, but they do let it be styled, so there it fills the frame. */
+.player {
+  flex: none;
+  inline-size: 4rem;
+  block-size: 2.75rem;
+  border-radius: 2rem;
+  overflow: clip;
+  background: var(--pine);
+}
+
+.player:focus-within { outline: 2px solid var(--rust); outline-offset: .3rem; }
+
+.player audio { display: block; inline-size: 100%; block-size: 100%; color-scheme: light; }
+
+@supports (reading-flow: normal) {
+  .player audio { inline-size: 12rem; }
+  .player ::-webkit-media-controls-enclosure { border-radius: 0; background: none; max-block-size: none; block-size: 100%; }
+  .player ::-webkit-media-controls-panel { padding: 0; background: none; }
+  .player ::-webkit-media-controls-play-button {
+    flex: none;
+    inline-size: 4rem;
+    block-size: 2.75rem;
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+    background-size: 1.7rem;
+    filter: invert(1);
+  }
+  @media (prefers-color-scheme: dark) { .player ::-webkit-media-controls-play-button { filter: none; } }
+}
+
+/* Safari draws its own small button, so it gets a clear space to draw it in. */
+@supports (-webkit-nbsp-mode: space) {
+  .player { display: grid; align-items: center; overflow: visible; background: none; }
+  .player audio { block-size: 1.95rem; }
+}
+
+/* ---------- Less motion ----------
+
+   The record steps from month to month instead of turning. */
+
+@media (prefers-reduced-motion: reduce) {
+  .clock { transition: none; }
+  .turning { rotate: calc(round(down, var(--at) + .01, 1) * 15deg); }
+}
+
+@media (forced-colors: active) {
+  .record { forced-color-adjust: none; }
+}
