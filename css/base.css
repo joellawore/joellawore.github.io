@@ -90,6 +90,9 @@ body {
 
 main { overflow-x: clip; }
 
+/* The monogram is defined once at the end of the page. It mustn't take up room there. */
+body > svg[hidden] { position: absolute; inline-size: 0; block-size: 0; }
+
 .wrap {
   inline-size: min(74rem, 100% - 2 * var(--gutter));
   margin-inline: auto;
@@ -241,6 +244,47 @@ a:hover { text-decoration-color: var(--rust); text-decoration-thickness: 2px; }
 
 .colophon-line a { display: inline-flex; align-items: center; min-block-size: 2.75rem; }
 
+/* ---------- Back to the top ----------
+
+   Its place is at the end of the page, just above the footer. Being sticky, it waits at
+   the bottom of the window until you get there, and it's tied to the scroll position so
+   that it only turns up once there's somewhere to go back to. A browser that can't do
+   that leaves it at the end. */
+
+.to-top {
+  display: grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  margin-block: clamp(1rem, 5.5vw, 4.5rem) .75rem;
+  margin-inline: auto max(.9rem, (var(--gutter) - 2.75rem) / 2);
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--pine);
+}
+
+.to-top:hover { background: var(--tint); }
+.to-top svg { inline-size: 1.4rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.to-top + .colophon-line { margin-block-start: 0; }
+
+@supports (animation-timeline: scroll()) {
+  .to-top {
+    position: sticky;
+    inset-block-end: 1rem;
+    z-index: 3;
+    visibility: hidden;
+    animation: turn-up linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 60vh 90vh;
+  }
+}
+
+@keyframes turn-up {
+  from { visibility: hidden; opacity: 0; }
+  to   { visibility: visible; opacity: 1; }
+}
+
 /* ---------- A heading on the left, words on the right ---------- */
 
 .opening {
@@ -304,7 +348,7 @@ a:hover { text-decoration-color: var(--rust); text-decoration-thickness: 2px; }
   }
   html { font-size: 10pt; }
   body { font-size: 11.5pt; line-height: 1.35; }
-  .masthead nav, .skip, .colophon-line a[href="#top"] { display: none; }
+  .masthead nav, .skip, .to-top { display: none; }
   main a[href^="http"]::after { content: " (" attr(href) ")"; font-size: .85em; }
   h1 { font-size: 26pt; }
   h2, h3 { break-after: avoid; }
